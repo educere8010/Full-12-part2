@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>풀수록 12강-part2 | 에듀케레 영수학원</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=EB+Garamond:ital@0;1&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1a2744;--navy2:#26375f;--gold:#c8a84b;--gold2:#e3c873;--paper:#fafaf7;--ink:#1f2733;--line:#e2e2d8;--green:#1f8a4c;--red:#d23b3b;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;}
+.layout{display:flex;min-height:100vh;}
+.sidebar{width:280px;background:var(--navy);color:#fff;position:fixed;top:0;left:0;bottom:0;overflow-y:auto;padding:0 0 40px;}
+.brand{padding:28px 24px 22px;border-bottom:1px solid rgba(255,255,255,.12);}
+.brand .en{font-family:'Playfair Display',serif;font-size:24px;letter-spacing:3px;color:var(--gold2);font-weight:900;}
+.brand .kr{font-size:15px;font-weight:700;margin-top:4px;color:#fff;}
+.brand .sub{font-size:11px;color:rgba(255,255,255,.55);margin-top:8px;letter-spacing:1px;}
+.navlist{padding:16px 14px;}
+.navlist .nav-title{font-size:11px;color:var(--gold2);letter-spacing:2px;font-weight:700;margin:10px 10px 8px;}
+.nav-btn{display:block;width:100%;text-align:left;background:none;border:none;color:rgba(255,255,255,.82);font-family:inherit;font-size:13.5px;padding:11px 14px;border-radius:9px;cursor:pointer;margin-bottom:2px;transition:.15s;}
+.nav-btn:hover{background:rgba(255,255,255,.08);color:#fff;}
+.nav-btn.active{background:var(--gold);color:var(--navy);font-weight:700;}
+.nav-btn .num{font-family:'EB Garamond',serif;font-weight:700;margin-right:8px;}
+.main{margin-left:280px;flex:1;padding:0;}
+.passage{display:none;}
+.passage.show{display:block;}
+.cover{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 30%,var(--navy2),var(--navy));color:#fff;padding:60px 20px;}
+.cover .crest{font-family:'Playfair Display',serif;font-size:40px;letter-spacing:6px;color:var(--gold2);font-weight:900;}
+.cover .line{width:80px;height:3px;background:var(--gold);margin:22px auto;}
+.cover h1{font-size:46px;font-weight:900;margin:10px 0;}
+.cover h1 .hl{color:var(--gold2);}
+.cover .desc{font-size:16px;color:rgba(255,255,255,.7);margin-top:6px;}
+.cover .acad{margin-top:40px;font-size:20px;font-weight:700;color:#fff;}
+.cover .acad .en{font-family:'Playfair Display',serif;color:var(--gold2);letter-spacing:3px;display:block;font-size:16px;margin-bottom:4px;}
+.cover .info{margin-top:14px;font-size:13px;color:rgba(255,255,255,.55);}
+.cover .start{margin-top:38px;background:var(--gold);color:var(--navy);border:none;font-family:inherit;font-weight:700;font-size:15px;padding:14px 34px;border-radius:40px;cursor:pointer;}
+.ptop{background:#fff;border-bottom:1px solid var(--line);padding:26px 40px 0;position:sticky;top:0;z-index:5;}
+.ptop .tag{font-family:'EB Garamond',serif;font-size:15px;color:var(--gold);font-weight:700;letter-spacing:1px;}
+.ptop h2{font-size:25px;color:var(--navy);font-weight:900;margin:2px 0 18px;}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;}
+.tab-btn{background:none;border:none;border-bottom:3px solid transparent;font-family:inherit;font-size:14px;font-weight:500;color:#6b7280;padding:10px 16px;cursor:pointer;}
+.tab-btn:hover{color:var(--navy);}
+.tab-btn.active{color:var(--navy);font-weight:700;border-bottom-color:var(--gold);}
+.tab-panel{display:none;padding:34px 40px 80px;max-width:920px;}
+.tab-panel.show{display:block;}
+.full-box{border:1.5px solid var(--navy);border-radius:10px;background:#fff;padding:28px 30px;}
+.full-box p{font-family:'EB Garamond',serif;font-size:17px;line-height:2;color:#222;}
+.snum{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;background:var(--navy);color:#fff;border-radius:50%;font-family:'Noto Sans KR';font-size:11px;font-weight:700;margin-right:5px;vertical-align:middle;}
+.sent{margin-bottom:26px;}
+.eng-box{background:#fff;border:1px solid #CCCCCC;border-left:5px solid var(--navy2);border-radius:6px;padding:13px 16px;}
+.eng-box .ebadge{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;background:var(--navy);color:#fff;border-radius:50%;font-size:11px;font-weight:700;margin-right:8px;}
+.eng-box .etext{font-family:'EB Garamond',serif;font-size:16px;line-height:1.8;color:#1a1a1a;}
+.literal{background:#f5f6f2;border-radius:6px;padding:12px 15px;margin-top:9px;font-size:14px;}
+.literal .sl{color:#555;font-family:'EB Garamond',serif;font-style:italic;display:block;margin-bottom:6px;font-size:14px;}
+.literal .kr{color:var(--navy);font-weight:500;}
+.gram{margin-top:10px;padding-left:4px;}
+.gram .gi{font-size:13.5px;margin-bottom:5px;}
+.gram .name{color:#7F6000;background:#FFF2CC;font-weight:700;padding:1px 8px;border-radius:4px;}
+.gram .ex{color:#444;}
+.gram .pt{color:#9a6a00;}
+.vocab{display:flex;flex-direction:column;gap:9px;}
+.vrow{display:flex;align-items:flex-start;gap:12px;background:#E2EFDA;border-radius:8px;padding:11px 16px;}
+.vrow .w{font-family:'EB Garamond',serif;font-weight:700;font-size:16px;color:#1f4e2e;min-width:150px;}
+.vrow .pos{font-size:12px;color:#fff;background:#375623;border-radius:20px;padding:2px 9px;align-self:center;}
+.vrow .mean{color:#2d3a2d;font-size:14px;flex:1;}
+.vrow .deriv{font-size:12px;color:#5b6b54;}
+.trans{font-size:15.5px;line-height:2;color:#2a2a2a;background:#fff;border:1px solid var(--line);border-radius:10px;padding:26px 28px;}
+.topic-card{background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;padding:20px 24px;margin-bottom:16px;}
+.topic-card .lab{font-size:12px;font-weight:700;color:var(--gold);letter-spacing:1px;}
+.topic-card .body{font-size:15.5px;margin-top:6px;color:var(--navy);font-weight:500;}
+.flow{display:flex;flex-direction:column;gap:0;}
+.flow .step{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 20px;position:relative;margin-bottom:10px;}
+.flow .step .s{font-size:12px;color:var(--gold);font-weight:700;}
+.flow .step .t{font-size:14.5px;margin-top:3px;}
+.mcq{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px;margin-bottom:18px;}
+.mcq .q{font-weight:700;color:var(--navy);font-size:15.5px;margin-bottom:14px;}
+.mcq .q .qt{font-size:12px;color:var(--gold);font-weight:700;display:block;margin-bottom:3px;letter-spacing:1px;}
+.opt{display:block;width:100%;text-align:left;background:#f7f7f3;border:1.5px solid var(--line);border-radius:9px;font-family:inherit;font-size:14px;color:#333;padding:11px 15px;margin-bottom:8px;cursor:pointer;transition:.12s;}
+.opt:hover{border-color:var(--navy2);}
+.opt.locked{cursor:default;}
+.opt.correct{background:#e6f6ec;border-color:var(--green);color:#155f33;font-weight:700;}
+.opt.wrong{background:#fbeaea;border-color:var(--red);color:#9c2a2a;font-weight:700;}
+.exp{display:none;background:#fff8e6;border:1px solid #f0d98a;border-radius:9px;padding:12px 16px;font-size:13.5px;color:#5a4a17;margin-top:6px;}
+.exp b{color:var(--navy);}
+.reset{background:none;border:1px solid var(--line);border-radius:20px;font-family:inherit;font-size:12.5px;color:#777;padding:6px 16px;margin-top:10px;cursor:pointer;}
+.reset:hover{border-color:var(--navy);color:var(--navy);}
+.essay{background:#fff;border:1px solid var(--line);border-left:5px solid var(--navy2);border-radius:12px;padding:22px 24px;margin-bottom:18px;}
+.essay .q{font-weight:700;color:var(--navy);font-size:15px;margin-bottom:6px;}
+.essay .cond{font-size:13px;color:#777;margin-bottom:12px;}
+.essay textarea{width:100%;min-height:90px;border:1.5px solid var(--line);border-radius:9px;font-family:inherit;font-size:14px;padding:12px 14px;resize:vertical;color:#222;}
+.essay textarea:focus{outline:none;border-color:var(--navy2);}
+.toggle{background:var(--navy);color:#fff;border:none;border-radius:8px;font-family:inherit;font-size:13px;font-weight:500;padding:9px 18px;margin-top:12px;cursor:pointer;}
+.toggle:hover{background:var(--navy2);}
+.model{display:none;background:#eef2f9;border:1px solid #c9d6ec;border-radius:9px;padding:14px 17px;font-size:14px;color:#22324f;margin-top:10px;line-height:1.8;}
+.model .ml{font-weight:700;color:var(--navy);}
+.sec-h{font-size:14px;color:var(--gold);font-weight:700;letter-spacing:1px;margin:0 0 16px;border-bottom:2px solid var(--line);padding-bottom:8px;}
+@media(max-width:760px){.sidebar{width:100%;height:auto;position:relative;}.main{margin-left:0;}.tab-panel,.ptop{padding-left:18px;padding-right:18px;}.vrow{flex-wrap:wrap;}.vrow .w{min-width:auto;}}
+</style>
+</head>
+<body>
+<div class="layout">
+<div class="sidebar">
+  <div class="brand">
+    <div class="en">EDUCERE</div>
+    <div class="kr">에듀케레 영수학원</div>
+    <div class="sub">풀수록 12강 · PART 2</div>
+  </div>
+  <div class="navlist">
+    <div class="nav-title">CONTENTS</div>
+    <button class="nav-btn active" id="nav-0" onclick="showPassage(0)">표지</button>
+    <button class="nav-btn" id="nav-1" onclick="showPassage(1)"><span class="num">12-10</span>걷기로 이해하는 산수</button>
+    <button class="nav-btn" id="nav-2" onclick="showPassage(2)"><span class="num">12-11</span>집단적 활동으로서의 과학</button>
+    <button class="nav-btn" id="nav-3" onclick="showPassage(3)"><span class="num">12-12</span>사회과학의 합의</button>
+    <button class="nav-btn" id="nav-4" onclick="showPassage(4)"><span class="num">12-13</span>감정 개념의 발달</button>
+    <button class="nav-btn" id="nav-5" onclick="showPassage(5)"><span class="num">12-14</span>동기화된 추론</button>
+    <button class="nav-btn" id="nav-6" onclick="showPassage(6)"><span class="num">12-15</span>영업비밀 보호법</button>
+    <button class="nav-btn" id="nav-7" onclick="showPassage(7)"><span class="num">12-16</span>사물의 비선형적 생애</button>
+    <button class="nav-btn" id="nav-8" onclick="showPassage(8)"><span class="num">12-17</span>기억 왜곡과 뉴스</button>
+    <button class="nav-btn" id="nav-9" onclick="showPassage(9)"><span class="num">12-18</span>소뇌와 공 잡기</button>
+  </div>
+</div>
+<div class="main">
+
+<div class="passage show" id="passage-0">
+  <div class="cover">
+    <div class="crest">EDUCERE</div>
+    <div class="line"></div>
+    <h1>풀수록 <span class="hl">12강</span></h1>
+    <div class="desc">영어 독해 분석 — PART 2 (지문 12-10 ~ 12-18)</div>
+    <div class="acad"><span class="en">EDUCERE</span>에듀케레 영수학원</div>
+    <div class="info">경남 양산시 물금읍 · Tel 055-363-8010</div>
+    <button class="start" onclick="showPassage(1)">학습 시작하기 →</button>
+  </div>
+</div>
+
+<div class="passage" id="passage-1">
+ <div class="ptop">
+  <div class="tag">PASSAGE 12-10</div>
+  <h2>걷기로 이해하는 산수 — 신체 경험과 수학 개념</h2>
+  <div class="tabs">
+   <button class="tab-btn active" onclick="showTab(1,1)">① 전문</button>
+   <button class="tab-btn" onclick="showTab(1,2)">② 문장분석</button>
+   <button class="tab-btn" onclick="showTab(1,3)">③ 핵심단어·표현</button>
+   <button class="tab-btn" onclick="showTab(1,4)">④ 전문해석</button>
+   <button class="tab-btn" onclick="showTab(1,5)">⑤ 주제·요지</button>
+   <button class="tab-btn" onclick="showTab(1,6)">⑥ 변형문제</button>
+  </div>
+ </div>
+
+ <div class="tab-panel show" id="p1-t1">
+  <div class="full-box"><p>
+  <span class="snum">1</span>Researchers are studying how our everyday physical experiences in the world contribute to our understanding of mathematical concepts.
+  <span class="snum">2</span>The experience of walking along a path, for example, can be a metaphor for thinking about arithmetic.
+  <span class="snum">3</span>The path starts at some point 0 and as children walk along, every step takes them 1 unit further from the starting point; they can even take half steps or skip along two steps at a time.
+  <span class="snum">4</span>If they want to imagine what it might mean to add 5 and 9, they could think of first walking 9 steps and then walking 5 more.
+  <span class="snum">5</span>But that also helps them think about what 14－3 might mean because they can imagine walking backwards.
+  <span class="snum">6</span>They might be sitting still as they imagine all of this walking back and forth along their path; but they are reliving, at least in their imagination, the movement of their feet.
+  <span class="snum">7</span>If they close their eyes, they might even imagine the shape of the path, the smell of the trees, and the sound that is made when they step on the dried leaves.
+  </p></div>
+ </div>
+
+ <div class="tab-panel" id="p1-t2">
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">1</span><span class="etext">Researchers are studying how our everyday physical experiences in the world contribute to our understanding of mathematical concepts.</span></div>
+   <div class="literal"><span class="sl">Researchers are studying / how our everyday physical experiences contribute to our understanding of mathematical concepts</span><span class="kr">연구자들은 연구하고 있다 / 일상적 신체 경험이 수학 개념 이해에 어떻게 기여하는지를.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">의문사 명사절 (목적어)</span> <span class="ex">▶ how our experiences contribute ~</span></div>
+    <div class="gi"><span class="name">contribute to (~에 기여하다)</span> <span class="ex">▶ contribute to our understanding</span> <span class="pt">★ 현재진행 are studying</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">2</span><span class="etext">The experience of walking along a path, for example, can be a metaphor for thinking about arithmetic.</span></div>
+   <div class="literal"><span class="sl">The experience of walking along a path / can be a metaphor for thinking about arithmetic</span><span class="kr">길을 따라 걷는 경험은 / 산수에 대해 생각하는 것의 은유가 될 수 있다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">전치사 + 동명사</span> <span class="ex">▶ of walking / for thinking (전치사의 목적어)</span></div>
+    <div class="gi"><span class="name">a metaphor for ~ (~에 대한 은유)</span> <span class="ex">▶ a metaphor for thinking about arithmetic</span> <span class="pt">★ 글의 핵심 비유 제시</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">3</span><span class="etext">The path starts at some point 0 and as children walk along, every step takes them 1 unit further from the starting point; they can even take half steps or skip along two steps at a time.</span></div>
+   <div class="literal"><span class="sl">The path starts at point 0 / and as children walk along, every step takes them 1 unit further / they can even take half steps or skip two steps at a time</span><span class="kr">길은 0 지점에서 시작하고 / 아이들이 걸어감에 따라 매 걸음이 그들을 1단위 더 멀리 데려간다 / 심지어 반걸음을 하거나 한 번에 두 걸음씩 건너뛸 수도 있다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">접속사 as (~함에 따라)</span> <span class="ex">▶ as children walk along</span></div>
+    <div class="gi"><span class="name">take + 목적어 + 부사(further)</span> <span class="ex">▶ takes them 1 unit further</span> <span class="pt">★ at a time (한 번에) / 세미콜론 부연</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">4</span><span class="etext">If they want to imagine what it might mean to add 5 and 9, they could think of first walking 9 steps and then walking 5 more.</span></div>
+   <div class="literal"><span class="sl">If they want to imagine what it might mean to add 5 and 9, / they could think of first walking 9 steps and then walking 5 more</span><span class="kr">5와 9를 더하는 것이 무엇을 뜻할지 상상하고 싶다면 / 먼저 9걸음을 걷고 그다음 5걸음을 더 걷는 것을 떠올릴 수 있다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">가주어 it ~ to부정사 / 의문사 what</span> <span class="ex">▶ what it might mean to add ~</span></div>
+    <div class="gi"><span class="name">think of + 동명사</span> <span class="ex">▶ think of (first) walking ~ and (then) walking ~</span> <span class="pt">★ 덧셈 = 앞으로 걷기</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">5</span><span class="etext">But that also helps them think about what 14－3 might mean because they can imagine walking backwards.</span></div>
+   <div class="literal"><span class="sl">But that also helps them think about what 14－3 might mean / because they can imagine walking backwards</span><span class="kr">그러나 그것은 14-3이 무엇을 뜻할지 생각하는 데에도 도움이 된다 / 뒤로 걷는 것을 상상할 수 있기 때문이다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">help + 목적어 + 동사원형</span> <span class="ex">▶ helps them think (준사역)</span></div>
+    <div class="gi"><span class="name">imagine + 동명사</span> <span class="ex">▶ imagine walking backwards</span> <span class="pt">★ 뺄셈 = 뒤로 걷기</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">6</span><span class="etext">They might be sitting still as they imagine all of this walking back and forth along their path; but they are reliving, at least in their imagination, the movement of their feet.</span></div>
+   <div class="literal"><span class="sl">They might be sitting still as they imagine ~ walking back and forth / but they are reliving ~ the movement of their feet</span><span class="kr">그들은 왕복하며 걷는 이 모든 것을 상상하는 동안 가만히 앉아 있을지도 모른다 / 그러나 적어도 상상 속에서는 발의 움직임을 다시 체험하고 있다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">조동사 + 진행형</span> <span class="ex">▶ might be sitting / are reliving</span></div>
+    <div class="gi"><span class="name">접속사 as (~하는 동안)</span> <span class="ex">▶ as they imagine ~</span> <span class="pt">★ back and forth (앞뒤로) / 삽입구 at least in their imagination</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">7</span><span class="etext">If they close their eyes, they might even imagine the shape of the path, the smell of the trees, and the sound that is made when they step on the dried leaves.</span></div>
+   <div class="literal"><span class="sl">If they close their eyes, / they might even imagine the shape ~, the smell ~, and the sound that is made when they step on the dried leaves</span><span class="kr">눈을 감으면 / 길의 모양, 나무 냄새, 그리고 마른 잎을 밟을 때 나는 소리까지 상상할 수도 있다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">목적어 병렬 (A, B, and C)</span> <span class="ex">▶ the shape ~, the smell ~, and the sound ~</span></div>
+    <div class="gi"><span class="name">주격 관계대명사 that + 수동</span> <span class="ex">▶ the sound that is made</span> <span class="pt">★ when 시간 부사절</span></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p1-t3">
+  <div class="sec-h">핵심단어 · 표현</div>
+  <div class="vocab">
+   <div class="vrow"><span class="w">contribute to</span><span class="pos">phr.</span><span class="mean">~에 기여하다</span><span class="deriv">contribution(n.)</span></div>
+   <div class="vrow"><span class="w">everyday</span><span class="pos">adj.</span><span class="mean">일상의, 매일의</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">mathematical concept</span><span class="pos">phr.</span><span class="mean">수학 개념</span><span class="deriv">mathematics(n.)</span></div>
+   <div class="vrow"><span class="w">metaphor</span><span class="pos">n.</span><span class="mean">은유, 비유</span><span class="deriv">metaphorical(adj.)</span></div>
+   <div class="vrow"><span class="w">arithmetic</span><span class="pos">n.</span><span class="mean">산수, 연산</span><span class="deriv">arithmetical(adj.)</span></div>
+   <div class="vrow"><span class="w">path</span><span class="pos">n.</span><span class="mean">길, 경로</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">unit</span><span class="pos">n.</span><span class="mean">단위</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">further</span><span class="pos">adv.</span><span class="mean">더 멀리</span><span class="deriv">far(원급)</span></div>
+   <div class="vrow"><span class="w">starting point</span><span class="pos">phr.</span><span class="mean">출발점</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">skip (along)</span><span class="pos">v.</span><span class="mean">건너뛰다, 깡충 뛰다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">at a time</span><span class="pos">phr.</span><span class="mean">한 번에</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">imagine</span><span class="pos">v.</span><span class="mean">상상하다</span><span class="deriv">imagination(n.), imaginary(adj.)</span></div>
+   <div class="vrow"><span class="w">backwards</span><span class="pos">adv.</span><span class="mean">뒤로, 거꾸로</span><span class="deriv">↔ forwards</span></div>
+   <div class="vrow"><span class="w">back and forth</span><span class="pos">phr.</span><span class="mean">앞뒤로, 왕복하여</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">relive</span><span class="pos">v.</span><span class="mean">다시 체험하다</span><span class="deriv">live(v.)</span></div>
+   <div class="vrow"><span class="w">movement</span><span class="pos">n.</span><span class="mean">움직임, 운동</span><span class="deriv">move(v.)</span></div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p1-t4">
+  <div class="sec-h">전문해석</div>
+  <div class="trans">연구자들은 세상 속에서 겪는 우리의 일상적 신체 경험이 수학 개념을 이해하는 데 어떻게 기여하는지를 연구하고 있다. 예를 들어 길을 따라 걷는 경험은 산수에 대해 생각하기 위한 은유가 될 수 있다. 그 길은 어떤 지점 0에서 시작하고, 아이들이 걸어감에 따라 매 걸음은 그들을 출발점에서 1단위씩 더 멀리 데려간다. 아이들은 심지어 반걸음을 내딛거나 한 번에 두 걸음씩 건너뛸 수도 있다. 5와 9를 더하는 것이 무엇을 뜻할지 상상하고 싶다면, 먼저 9걸음을 걷고 그다음 5걸음을 더 걷는 것을 떠올릴 수 있다. 그런데 그것은 14에서 3을 빼는 것이 무엇을 뜻할지 생각하는 데에도 도움이 되는데, 뒤로 걷는 것을 상상할 수 있기 때문이다. 아이들은 길을 따라 앞뒤로 오가며 걷는 이 모든 것을 상상하는 동안 가만히 앉아 있을지도 모르지만, 적어도 상상 속에서는 자기 발의 움직임을 다시 체험하고 있는 것이다. 눈을 감으면 길의 모양, 나무의 냄새, 그리고 마른 잎을 밟을 때 나는 소리까지도 상상할 수 있을 것이다.</div>
+ </div>
+
+ <div class="tab-panel" id="p1-t5">
+  <div class="sec-h">주제 · 요지 · 구조</div>
+  <div class="topic-card"><div class="lab">주제 (Topic)</div><div class="body">일상적 신체 경험(걷기)을 은유로 삼아 이해하는 산수 개념</div></div>
+  <div class="topic-card"><div class="lab">요지 (Main Idea)</div><div class="body">길을 걷는 신체 경험은 산수를 이해하는 은유가 될 수 있다. 앞으로 걷기는 덧셈에, 뒤로 걷기는 뺄셈에 대응하며, 아이들은 가만히 있어도 상상 속에서 그 움직임을 재현하며 수 개념을 이해한다.</div></div>
+  <div class="flow">
+   <div class="step"><div class="s">도입</div><div class="t">일상의 신체 경험이 수학 개념 이해에 기여한다는 연구.</div></div>
+   <div class="step"><div class="s">비유</div><div class="t">길 걷기 = 산수의 은유 (0에서 출발, 한 걸음 = 1단위).</div></div>
+   <div class="step"><div class="s">예시</div><div class="t">덧셈 = 앞으로 걷기 / 뺄셈 = 뒤로 걷기.</div></div>
+   <div class="step"><div class="s">심화</div><div class="t">가만히 앉아서도 상상으로 움직임·감각을 재현한다.</div></div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p1-t6">
+  <div class="sec-h">변형문제</div>
+  <div class="mcq" id="p1q1" data-done="0">
+   <div class="q"><span class="qt">유형 1 · 주제 추론</span>이 글의 주제로 가장 적절한 것은?</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p1q1',0)">① 수학 교육에서 반복 암기의 중요성</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p1q1',1)">② 일상적 신체 경험(걷기)을 통한 산수 개념의 이해</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p1q1',0)">③ 야외 활동이 아동 건강에 주는 이점</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p1q1',0)">④ 추상적 사고가 신체 경험보다 우월한 이유</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p1q1',0)">⑤ 상상력을 길러 주는 다양한 놀이 방법</button>
+   <div class="exp" id="p1q1-e"><b>정답 ②</b> — 걷기라는 신체 경험이 덧셈·뺄셈 같은 산수 개념의 은유가 된다는 내용이다.</div>
+   <button class="reset" onclick="resetQuiz('p1q1')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p1q2" data-done="0">
+   <div class="q"><span class="qt">유형 2 · 빈칸 추론</span>The experience of walking along a path can be a ______ for thinking about arithmetic.</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p1q2',0)">① obstacle</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p1q2',1)">② metaphor</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p1q2',0)">③ substitute</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p1q2',0)">④ reward</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p1q2',0)">⑤ limit</button>
+   <div class="exp" id="p1q2-e"><b>정답 ②</b> — 걷기 경험으로 산수를 사고하는 '은유(metaphor)'라는 글의 핵심 비유이다.</div>
+   <button class="reset" onclick="resetQuiz('p1q2')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p1q3" data-done="0">
+   <div class="q"><span class="qt">유형 3 · 어법</span>밑줄 친 부분 중 어법상 틀린 것은?<br>But that also helps them ①think about ②what 14－3 might mean ③because they can ④imagine ⑤to walk backwards.</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p1q3',0)">① think about</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p1q3',0)">② what</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p1q3',0)">③ because</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p1q3',0)">④ imagine</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p1q3',1)">⑤ to walk</button>
+   <div class="exp" id="p1q3-e"><b>정답 ⑤</b> — imagine은 목적어로 동명사를 취하므로 to walk가 아니라 walking이 되어야 한다.</div>
+   <button class="reset" onclick="resetQuiz('p1q3')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p1q4" data-done="0">
+   <div class="q"><span class="qt">유형 4 · 내용 불일치</span>이 글의 내용과 일치하지 <b>않는</b> 것은?</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p1q4',0)">① 걷기 경험은 산수 사고의 은유가 될 수 있다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p1q4',0)">② 매 걸음은 출발점에서 1단위씩 멀어진다</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p1q4',1)">③ 덧셈은 뒤로 걷기, 뺄셈은 앞으로 걷기에 대응한다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p1q4',0)">④ 가만히 앉아서도 상상으로 발의 움직임을 재현할 수 있다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p1q4',0)">⑤ 눈을 감으면 길의 모양·냄새·소리까지 상상할 수 있다</button>
+   <div class="exp" id="p1q4-e"><b>정답 ③</b> — 덧셈은 앞으로 걷기, 뺄셈은 뒤로 걷기에 대응한다(서로 반대로 서술됨).</div>
+   <button class="reset" onclick="resetQuiz('p1q4')">↺ 다시풀기</button>
+  </div>
+  <div class="essay">
+   <div class="q">[서술형 1] 빈칸 요약</div>
+   <div class="cond">조건: 본문에서 한 단어씩 찾아 빈칸을 완성하시오.<br>The everyday experience of walking along a (1)__________ can serve as a (2)__________ for understanding arithmetic.</div>
+   <textarea placeholder="(1) ___________  (2) ___________"></textarea>
+   <button class="toggle" onclick="toggleAns('p1e1')">모범답안 보기</button>
+   <div class="model" id="p1e1"><span class="ml">모범답안:</span> (1) path &nbsp; (2) metaphor</div>
+  </div>
+  <div class="essay">
+   <div class="q">[서술형 2] 영작 서술</div>
+   <div class="cond">조건: 걷기 은유에서 덧셈과 뺄셈이 각각 어떤 걷기에 해당하는지 본문 근거로 완전한 영어 문장으로 쓰시오.</div>
+   <textarea placeholder="Write your answer in English."></textarea>
+   <button class="toggle" onclick="toggleAns('p1e2')">모범답안 보기</button>
+   <div class="model" id="p1e2"><span class="ml">모범답안:</span> Walking forward along the path corresponds to addition, while walking backwards corresponds to subtraction.</div>
+  </div>
+ </div>
+</div>
+
+<div class="passage" id="passage-2">
+ <div class="ptop">
+  <div class="tag">PASSAGE 12-11</div>
+  <h2>집단적·협업적 활동으로서의 과학 — 개인 천재 서사를 넘어서</h2>
+  <div class="tabs">
+   <button class="tab-btn active" onclick="showTab(2,1)">① 전문</button>
+   <button class="tab-btn" onclick="showTab(2,2)">② 문장분석</button>
+   <button class="tab-btn" onclick="showTab(2,3)">③ 핵심단어·표현</button>
+   <button class="tab-btn" onclick="showTab(2,4)">④ 전문해석</button>
+   <button class="tab-btn" onclick="showTab(2,5)">⑤ 주제·요지</button>
+   <button class="tab-btn" onclick="showTab(2,6)">⑥ 변형문제</button>
+  </div>
+ </div>
+
+ <div class="tab-panel show" id="p2-t1">
+  <div class="full-box"><p>
+  <span class="snum">1</span>For most of history science was secretive, obscure and often considered indistinguishable from magic.
+  <span class="snum">2</span>Modern science by contrast combines observation, interpretation and action in forms that collectivize the knowledge gained and institutionalizes them in labs, centres, disciplines, funds and stored memories.
+  <span class="snum">3</span>As a collective, science polices itself, as happened in 2018 when a Chinese scientist, He Jiankui, announced the birth of twin girls with edited genomes, and was met with a storm of disapproval.
+  <span class="snum">4</span>This open and collective nature was understood early in the history of modern science.
+  <span class="snum">5</span>Joseph Glanvill was one of its first theorists, arguing in the 1660s that 'free and ingenious exchange of the reasons of our particular sentiments' is the best method of discovering truth and improving knowledge.
+  <span class="snum">6</span>Yet this, the increasingly collective nature of science, is often missed in stories of individual genius, whether Newton sitting under an apple tree or Einstein writing at night after his job.
+  <span class="snum">7</span>But the more we know, the more collective science looks, dependent on networks of collaborators, supporters and colleagues.
+  </p></div>
+ </div>
+
+ <div class="tab-panel" id="p2-t2">
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">1</span><span class="etext">For most of history science was secretive, obscure and often considered indistinguishable from magic.</span></div>
+   <div class="literal"><span class="sl">For most of history science was secretive, obscure / and often considered indistinguishable from magic</span><span class="kr">역사의 대부분 동안 과학은 비밀스럽고 모호했으며 / 흔히 마법과 구별할 수 없는 것으로 여겨졌다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">보어 병렬 (형용사 + 분사)</span> <span class="ex">▶ was secretive, obscure and (was) considered ~</span></div>
+    <div class="gi"><span class="name">indistinguishable from (~와 구별 불가능한)</span> <span class="ex">▶ considered indistinguishable from magic</span> <span class="pt">★ (be) considered + 보어 수동</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">2</span><span class="etext">Modern science by contrast combines observation, interpretation and action in forms that collectivize the knowledge gained and institutionalizes them in labs, centres, disciplines, funds and stored memories.</span></div>
+   <div class="literal"><span class="sl">Modern science by contrast combines observation, interpretation and action / in forms that collectivize the knowledge gained and institutionalizes them ~</span><span class="kr">대조적으로 현대 과학은 관찰·해석·행동을 결합한다 / 얻어진 지식을 집단화하고 그것을 실험실·연구소·학문·기금·축적된 기억에 제도화하는 형태로.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">by contrast (대조적으로) / 주격 관계대명사 that</span> <span class="ex">▶ forms that collectivize ~ and institutionalizes ~</span></div>
+    <div class="gi"><span class="name">과거분사 후치 수식</span> <span class="ex">▶ the knowledge gained (얻어진 지식)</span> <span class="pt">★ 관찰·해석·행동 / 명사 나열</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">3</span><span class="etext">As a collective, science polices itself, as happened in 2018 when a Chinese scientist, He Jiankui, announced the birth of twin girls with edited genomes, and was met with a storm of disapproval.</span></div>
+   <div class="literal"><span class="sl">As a collective, science polices itself, / as happened in 2018 when He Jiankui announced the birth of twin girls with edited genomes, / and was met with a storm of disapproval</span><span class="kr">집단으로서 과학은 스스로를 단속한다 / 2018년 허젠쿠이가 유전체가 편집된 쌍둥이 여아의 탄생을 발표했을 때처럼 / 그리고 거센 비난에 직면했다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">재귀대명사 / 유사관계 as</span> <span class="ex">▶ polices itself / as happened in 2018</span></div>
+    <div class="gi"><span class="name">be met with (~에 부딪히다, 수동)</span> <span class="ex">▶ was met with a storm of disapproval</span> <span class="pt">★ As a collective (~로서)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">4</span><span class="etext">This open and collective nature was understood early in the history of modern science.</span></div>
+   <div class="literal"><span class="sl">This open and collective nature was understood early / in the history of modern science</span><span class="kr">이 개방적이고 집단적인 본질은 일찍이 이해되었다 / 현대 과학의 역사에서.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">수동태 (was understood)</span> <span class="ex">▶ This nature was understood early</span></div>
+    <div class="gi"><span class="ex">▶ early (부사: 일찍이)</span> <span class="pt">★ 주어가 길어도 핵(nature)–동사 일치</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">5</span><span class="etext">Joseph Glanvill was one of its first theorists, arguing in the 1660s that 'free and ingenious exchange of the reasons of our particular sentiments' is the best method of discovering truth and improving knowledge.</span></div>
+   <div class="literal"><span class="sl">Joseph Glanvill was one of its first theorists, / arguing in the 1660s that 'free and ingenious exchange ~' is the best method of discovering truth and improving knowledge</span><span class="kr">조지프 글랜빌은 최초의 이론가 중 한 명으로 / 1660년대에 '견해의 이유를 자유롭고 독창적으로 교환하는 것'이 진리를 발견하고 지식을 향상시키는 최선의 방법이라고 주장했다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">one of + 복수명사 / 분사구문 arguing</span> <span class="ex">▶ one of its first theorists, arguing ~</span></div>
+    <div class="gi"><span class="name">that 명사절 + 동명사 병렬</span> <span class="ex">▶ that ~ is the best method of discovering ~ and improving ~</span> <span class="pt">★ 분사구문 = and he argued ~</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">6</span><span class="etext">Yet this, the increasingly collective nature of science, is often missed in stories of individual genius, whether Newton sitting under an apple tree or Einstein writing at night after his job.</span></div>
+   <div class="literal"><span class="sl">Yet this, the increasingly collective nature of science, is often missed in stories of individual genius, / whether Newton sitting ~ or Einstein writing ~</span><span class="kr">그러나 이것, 곧 점점 더 집단적이 되는 과학의 본질은 개인 천재 이야기 속에서 흔히 간과된다 / 사과나무 아래 앉은 뉴턴이든 일 끝난 밤에 글 쓰는 아인슈타인이든.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">동격 (this = the ~ nature) / 수동태</span> <span class="ex">▶ this, the ~ nature, is often missed</span></div>
+    <div class="gi"><span class="name">whether A or B / 분사 수식</span> <span class="ex">▶ whether Newton sitting ~ or Einstein writing ~</span> <span class="pt">★ 긴 동격 삽입 후 단수동사 is</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">7</span><span class="etext">But the more we know, the more collective science looks, dependent on networks of collaborators, supporters and colleagues.</span></div>
+   <div class="literal"><span class="sl">But the more we know, the more collective science looks, / dependent on networks of collaborators, supporters and colleagues</span><span class="kr">그러나 우리가 더 많이 알수록 과학은 더 집단적으로 보인다 / 협력자·지지자·동료의 네트워크에 의존하면서.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">the 비교급 ~, the 비교급 ~</span> <span class="ex">▶ the more we know, the more collective ~ looks (~할수록 더 …)</span></div>
+    <div class="gi"><span class="name">분사구문/형용사 dependent on</span> <span class="ex">▶ dependent on networks of ~</span> <span class="pt">★ look + 보어(collective)</span></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p2-t3">
+  <div class="sec-h">핵심단어 · 표현</div>
+  <div class="vocab">
+   <div class="vrow"><span class="w">secretive</span><span class="pos">adj.</span><span class="mean">비밀스러운, 숨기는</span><span class="deriv">secret(n.)</span></div>
+   <div class="vrow"><span class="w">obscure</span><span class="pos">adj.</span><span class="mean">모호한, 잘 알려지지 않은</span><span class="deriv">obscurity(n.)</span></div>
+   <div class="vrow"><span class="w">indistinguishable from</span><span class="pos">phr.</span><span class="mean">~와 구별할 수 없는</span><span class="deriv">distinguish(v.)</span></div>
+   <div class="vrow"><span class="w">by contrast</span><span class="pos">phr.</span><span class="mean">대조적으로</span><span class="deriv">contrast(n.)</span></div>
+   <div class="vrow"><span class="w">collectivize</span><span class="pos">v.</span><span class="mean">집단화하다</span><span class="deriv">collective(adj./n.)</span></div>
+   <div class="vrow"><span class="w">institutionalize</span><span class="pos">v.</span><span class="mean">제도화하다</span><span class="deriv">institution(n.)</span></div>
+   <div class="vrow"><span class="w">discipline</span><span class="pos">n.</span><span class="mean">학문 분야; 규율</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">police</span><span class="pos">v.</span><span class="mean">단속하다, 감시하다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">genome</span><span class="pos">n.</span><span class="mean">유전체, 게놈</span><span class="deriv">genetic(adj.)</span></div>
+   <div class="vrow"><span class="w">be met with</span><span class="pos">phr.</span><span class="mean">~에 부딪히다, 직면하다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">disapproval</span><span class="pos">n.</span><span class="mean">반대, 비난</span><span class="deriv">↔ approval</span></div>
+   <div class="vrow"><span class="w">nature</span><span class="pos">n.</span><span class="mean">본질, 본성</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">theorist</span><span class="pos">n.</span><span class="mean">이론가</span><span class="deriv">theory(n.)</span></div>
+   <div class="vrow"><span class="w">ingenious</span><span class="pos">adj.</span><span class="mean">독창적인, 기발한</span><span class="deriv">ingenuity(n.)</span></div>
+   <div class="vrow"><span class="w">sentiment</span><span class="pos">n.</span><span class="mean">견해, 정서</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">miss</span><span class="pos">v.</span><span class="mean">간과하다, 놓치다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">genius</span><span class="pos">n.</span><span class="mean">천재(성)</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">dependent on</span><span class="pos">phr.</span><span class="mean">~에 의존하는</span><span class="deriv">depend(v.)</span></div>
+   <div class="vrow"><span class="w">collaborator</span><span class="pos">n.</span><span class="mean">협력자</span><span class="deriv">collaborate(v.)</span></div>
+   <div class="vrow"><span class="w">colleague</span><span class="pos">n.</span><span class="mean">동료</span><span class="deriv">—</span></div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p2-t4">
+  <div class="sec-h">전문해석</div>
+  <div class="trans">역사의 대부분 동안 과학은 비밀스럽고 모호했으며, 흔히 마법과 구별할 수 없는 것으로 여겨졌다. 대조적으로 현대 과학은 관찰·해석·행동을, 얻어진 지식을 집단화하고 그것을 실험실·연구소·학문 분야·연구비·축적된 기억 속에 제도화하는 형태로 결합한다. 집단으로서 과학은 스스로를 단속하는데, 2018년 중국 과학자 허젠쿠이가 유전체가 편집된 쌍둥이 여아의 탄생을 발표하여 거센 비난에 부딪혔을 때 바로 그런 일이 일어났다. 이러한 개방적이고 집단적인 본질은 현대 과학의 역사 초기에 이미 이해되었다. 조지프 글랜빌은 그 최초의 이론가 중 한 명으로, 1660년대에 '우리의 특정한 견해에 대한 이유를 자유롭고 독창적으로 교환하는 것'이야말로 진리를 발견하고 지식을 향상시키는 최선의 방법이라고 주장했다. 그러나 점점 더 집단적으로 변해 가는 이 과학의 본질은, 사과나무 아래 앉아 있는 뉴턴이든 일을 마친 밤에 글을 쓰는 아인슈타인이든, 개인의 천재성에 관한 이야기 속에서 흔히 간과된다. 그러나 우리가 더 많이 알수록 과학은 더욱 집단적인 것으로 보이며, 협력자·지지자·동료의 네트워크에 의존한다.</div>
+ </div>
+
+ <div class="tab-panel" id="p2-t5">
+  <div class="sec-h">주제 · 요지 · 구조</div>
+  <div class="topic-card"><div class="lab">주제 (Topic)</div><div class="body">개인의 천재성이 아니라 집단적·협업적 활동으로 이해해야 할 현대 과학의 본질</div></div>
+  <div class="topic-card"><div class="lab">요지 (Main Idea)</div><div class="body">과거의 비밀스러운 과학과 달리 현대 과학은 지식을 집단화·제도화하고 스스로를 단속하는 집단적 활동이다. 개인 천재 서사에서 흔히 간과되지만, 알수록 과학은 협력자 네트워크에 의존하는 집단적 활동으로 드러난다.</div></div>
+  <div class="flow">
+   <div class="step"><div class="s">대조</div><div class="t">과거의 비밀스러운 과학 ↔ 현대의 집단적·제도적 과학.</div></div>
+   <div class="step"><div class="s">사례</div><div class="t">과학의 자정작용 — 허젠쿠이 유전자 편집에 대한 거센 비난.</div></div>
+   <div class="step"><div class="s">근거</div><div class="t">초기 이론가 글랜빌: 자유로운 견해 교환이 진리 발견의 방법.</div></div>
+   <div class="step"><div class="s">결론</div><div class="t">개인 천재 서사의 한계 — 과학은 협력자 네트워크에 의존하는 집단적 활동.</div></div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p2-t6">
+  <div class="sec-h">변형문제</div>
+  <div class="mcq" id="p2q1" data-done="0">
+   <div class="q"><span class="qt">유형 1 · 주제 추론</span>이 글의 주제로 가장 적절한 것은?</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p2q1',0)">① 유전자 편집 기술의 윤리적 위험성</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p2q1',0)">② 과거의 과학이 마법과 혼동된 이유</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p2q1',1)">③ 개인의 천재성이 아닌 집단적·협업적 활동으로서의 현대 과학</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p2q1',0)">④ 과학자 사회의 자정 능력이 지닌 한계</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p2q1',0)">⑤ 뉴턴과 아인슈타인의 과학적 업적 비교</button>
+   <div class="exp" id="p2q1-e"><b>정답 ③</b> — 현대 과학은 지식을 집단화·제도화하며 협력자 네트워크에 의존하는 집단적 활동이라는 것이 핵심이다.</div>
+   <button class="reset" onclick="resetQuiz('p2q1')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p2q2" data-done="0">
+   <div class="q"><span class="qt">유형 2 · 빈칸 추론</span>But the more we know, the more ______ science looks, dependent on networks of collaborators, supporters and colleagues.</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p2q2',0)">① secretive</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p2q2',0)">② individual</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p2q2',1)">③ collective</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p2q2',0)">④ magical</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p2q2',0)">⑤ obscure</button>
+   <div class="exp" id="p2q2-e"><b>정답 ③</b> — 협력자 네트워크에 의존한다는 뒷부분이 과학의 '집단적(collective)' 성격을 가리킨다.</div>
+   <button class="reset" onclick="resetQuiz('p2q2')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p2q3" data-done="0">
+   <div class="q"><span class="qt">유형 3 · 어법</span>밑줄 친 부분 중 어법상 틀린 것은?<br>This nature ①is often ②missed in stories of individual genius, whether Newton ③sitting under an apple tree or Einstein ④to write at night after his ⑤job.</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p2q3',0)">① is</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p2q3',0)">② missed</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p2q3',0)">③ sitting</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p2q3',1)">④ to write</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p2q3',0)">⑤ job</button>
+   <div class="exp" id="p2q3-e"><b>정답 ④</b> — sitting과 병렬을 이루어야 하므로 to write가 아니라 writing이 되어야 한다.</div>
+   <button class="reset" onclick="resetQuiz('p2q3')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p2q4" data-done="0">
+   <div class="q"><span class="qt">유형 4 · 내용 불일치</span>이 글의 내용과 일치하지 <b>않는</b> 것은?</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p2q4',0)">① 과거의 과학은 비밀스럽고 마법과 구별하기 어려웠다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p2q4',0)">② 현대 과학은 지식을 집단화하고 제도화한다</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p2q4',1)">③ 과학의 집단적 본질은 현대에 들어서야 비로소 처음 인식되었다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p2q4',0)">④ 글랜빌은 자유로운 견해 교환을 진리 발견의 방법으로 보았다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p2q4',0)">⑤ 알수록 과학은 협력자 네트워크에 의존하는 것으로 보인다</button>
+   <div class="exp" id="p2q4-e"><b>정답 ③</b> — 이 본질은 현대 과학사 '초기에' 이미 이해되었다고 했다(was understood early).</div>
+   <button class="reset" onclick="resetQuiz('p2q4')">↺ 다시풀기</button>
+  </div>
+  <div class="essay">
+   <div class="q">[서술형 1] 빈칸 요약</div>
+   <div class="cond">조건: 본문에서 한 단어씩 찾아 빈칸을 완성하시오.<br>Unlike the secretive science of the past, modern science is (1)__________ and (2)__________, depending on networks of collaborators.</div>
+   <textarea placeholder="(1) ___________  (2) ___________"></textarea>
+   <button class="toggle" onclick="toggleAns('p2e1')">모범답안 보기</button>
+   <div class="model" id="p2e1"><span class="ml">모범답안:</span> (1) open &nbsp; (2) collective</div>
+  </div>
+  <div class="essay">
+   <div class="q">[서술형 2] 영작 서술</div>
+   <div class="cond">조건: 글의 마지막 문장에 근거하여, 우리가 더 많이 알수록 과학이 어떻게 보이는지 완전한 영어 문장으로 쓰시오.</div>
+   <textarea placeholder="Write your answer in English."></textarea>
+   <button class="toggle" onclick="toggleAns('p2e2')">모범답안 보기</button>
+   <div class="model" id="p2e2"><span class="ml">모범답안:</span> The more we know, the more collective science looks, dependent on networks of collaborators, supporters and colleagues.</div>
+  </div>
+ </div>
+</div>
+
+<div class="passage" id="passage-3">
+ <div class="ptop">
+  <div class="tag">PASSAGE 12-12</div>
+  <h2>사회과학의 합의 어려움 — 차이 강조와 '중간 지대'로의 회귀</h2>
+  <div class="tabs">
+   <button class="tab-btn active" onclick="showTab(3,1)">① 전문</button>
+   <button class="tab-btn" onclick="showTab(3,2)">② 문장분석</button>
+   <button class="tab-btn" onclick="showTab(3,3)">③ 핵심단어·표현</button>
+   <button class="tab-btn" onclick="showTab(3,4)">④ 전문해석</button>
+   <button class="tab-btn" onclick="showTab(3,5)">⑤ 주제·요지</button>
+   <button class="tab-btn" onclick="showTab(3,6)">⑥ 변형문제</button>
+  </div>
+ </div>
+
+ <div class="tab-panel show" id="p3-t1">
+  <div class="full-box"><p>
+  <span class="snum">1</span>Social scientists find it harder to agree than do natural scientists.
+  <span class="snum">2</span>Researchers at the leading edge of physics, for example, may argue fiercely, but there is sufficient consensus among the discipline's scholars for an introductory physics textbook to state with authority the basic knowledge that is accepted by the field.
+  <span class="snum">3</span>In contrast, introductory social science texts often describe their subjects as a series of competing perspectives.
+  <span class="snum">4</span>There are benefits to stressing what divides us.
+  <span class="snum">5</span>By taking specific emphases to their logical conclusions, we can readily perceive the arguments that need to be resolved if we are to explain this or that aspect of the social world.
+  <span class="snum">6</span>Like politicians in elections, advocates of particular schools try to put 'clear blue water' between themselves and their rivals.
+  <span class="snum">7</span>But, like politicians in power, when the same advocates get round to doing sociology (rather than just advertising their brand of it) they tend to fall back to a common middle ground.
+  </p></div>
+ </div>
+
+ <div class="tab-panel" id="p3-t2">
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">1</span><span class="etext">Social scientists find it harder to agree than do natural scientists.</span></div>
+   <div class="literal"><span class="sl">Social scientists find it harder to agree / than do natural scientists</span><span class="kr">사회과학자들은 합의하기가 더 어렵다고 여긴다 / 자연과학자들이 그러는 것보다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">find + it(가목적어) + 형용사 + to부정사</span> <span class="ex">▶ find it harder to agree (it = to agree)</span></div>
+    <div class="gi"><span class="name">than + 대동사 도치</span> <span class="ex">▶ than do natural scientists (= than natural scientists do)</span> <span class="pt">★ 비교절 도치 형태</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">2</span><span class="etext">Researchers at the leading edge of physics, for example, may argue fiercely, but there is sufficient consensus among the discipline's scholars for an introductory physics textbook to state with authority the basic knowledge that is accepted by the field.</span></div>
+   <div class="literal"><span class="sl">Researchers ~ may argue fiercely, / but there is sufficient consensus ~ for an introductory textbook to state ~ the basic knowledge that is accepted by the field</span><span class="kr">물리학 최전선 연구자들은 치열히 논쟁할 수 있지만 / 입문 교과서가 그 분야에서 받아들여지는 기본 지식을 권위 있게 진술할 만큼 충분한 합의가 있다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">for + 목적어 + to부정사 (의미상 주어)</span> <span class="ex">▶ for a textbook to state ~</span></div>
+    <div class="gi"><span class="name">주격 관계대명사 that + 수동</span> <span class="ex">▶ the knowledge that is accepted</span> <span class="pt">★ at the leading edge of (~의 최전선에서)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">3</span><span class="etext">In contrast, introductory social science texts often describe their subjects as a series of competing perspectives.</span></div>
+   <div class="literal"><span class="sl">In contrast, introductory social science texts often describe their subjects / as a series of competing perspectives</span><span class="kr">대조적으로 입문 사회과학 교재들은 흔히 그 주제를 기술한다 / 일련의 경쟁하는 관점들로.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">describe A as B</span> <span class="ex">▶ describe their subjects as ~ (A를 B로 기술하다)</span></div>
+    <div class="gi"><span class="name">a series of (일련의)</span> <span class="ex">▶ a series of competing perspectives</span> <span class="pt">★ In contrast (대조 연결어)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">4</span><span class="etext">There are benefits to stressing what divides us.</span></div>
+   <div class="literal"><span class="sl">There are benefits to stressing / what divides us</span><span class="kr">강조하는 데에는 이점이 있다 / 우리를 가르는 것을.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">benefits to + 동명사 (전치사 to)</span> <span class="ex">▶ benefits to stressing (~하는 데 이점)</span></div>
+    <div class="gi"><span class="name">관계대명사 what</span> <span class="ex">▶ what divides us (우리를 가르는 것)</span> <span class="pt">★ to be동사가 아닌 전치사 to에 주의</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">5</span><span class="etext">By taking specific emphases to their logical conclusions, we can readily perceive the arguments that need to be resolved if we are to explain this or that aspect of the social world.</span></div>
+   <div class="literal"><span class="sl">By taking specific emphases to their logical conclusions, / we can readily perceive the arguments that need to be resolved / if we are to explain ~ the social world</span><span class="kr">특정 강조점을 논리적 결론까지 밀고 감으로써 / 우리는 해결되어야 할 논쟁들을 쉽게 파악할 수 있다 / 사회 세계의 이런저런 측면을 설명하려면.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">By + 동명사 (수단) / 주격 관계대명사 that</span> <span class="ex">▶ By taking ~ / arguments that need to be resolved</span></div>
+    <div class="gi"><span class="name">be to 용법 (의도·목적: ~하려면)</span> <span class="ex">▶ if we are to explain ~</span> <span class="pt">★ need to be p.p. (수동)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">6</span><span class="etext">Like politicians in elections, advocates of particular schools try to put 'clear blue water' between themselves and their rivals.</span></div>
+   <div class="literal"><span class="sl">Like politicians in elections, / advocates of particular schools try to put 'clear blue water' between themselves and their rivals</span><span class="kr">선거에 나선 정치인들처럼 / 특정 학파의 옹호자들은 자신과 경쟁자 사이에 '뚜렷한 차이'를 두려 한다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">전치사 Like (~처럼)</span> <span class="ex">▶ Like politicians in elections</span></div>
+    <div class="gi"><span class="name">put A between B and C / 재귀대명사</span> <span class="ex">▶ put 'clear blue water' between themselves and their rivals</span> <span class="pt">★ 'clear blue water' = 뚜렷한 차이(비유)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">7</span><span class="etext">But, like politicians in power, when the same advocates get round to doing sociology (rather than just advertising their brand of it) they tend to fall back to a common middle ground.</span></div>
+   <div class="literal"><span class="sl">But, like politicians in power, when the same advocates get round to doing sociology ~ / they tend to fall back to a common middle ground</span><span class="kr">그러나 권력을 잡은 정치인들처럼, 같은 옹호자들이 실제로 사회학을 하게 되면 / 그들은 공통의 중간 지대로 되돌아가는 경향이 있다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">get round to + 동명사 (드디어 ~하게 되다)</span> <span class="ex">▶ get round to doing sociology</span></div>
+    <div class="gi"><span class="name">rather than + 동명사 / tend to V</span> <span class="ex">▶ rather than just advertising ~ / fall back to (~로 후퇴하다)</span> <span class="pt">★ when 시간 부사절</span></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p3-t3">
+  <div class="sec-h">핵심단어 · 표현</div>
+  <div class="vocab">
+   <div class="vrow"><span class="w">find it + adj + to V</span><span class="pos">phr.</span><span class="mean">~하는 것이 …하다고 여기다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">the leading edge of</span><span class="pos">phr.</span><span class="mean">~의 최전선/선두</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">argue fiercely</span><span class="pos">phr.</span><span class="mean">치열하게 논쟁하다</span><span class="deriv">argument(n.)</span></div>
+   <div class="vrow"><span class="w">sufficient</span><span class="pos">adj.</span><span class="mean">충분한</span><span class="deriv">suffice(v.)</span></div>
+   <div class="vrow"><span class="w">consensus</span><span class="pos">n.</span><span class="mean">합의, 의견 일치</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">discipline</span><span class="pos">n.</span><span class="mean">학문 분야</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">introductory</span><span class="pos">adj.</span><span class="mean">입문의, 소개의</span><span class="deriv">introduce(v.)</span></div>
+   <div class="vrow"><span class="w">state</span><span class="pos">v.</span><span class="mean">진술하다, 명시하다</span><span class="deriv">statement(n.)</span></div>
+   <div class="vrow"><span class="w">with authority</span><span class="pos">phr.</span><span class="mean">권위 있게</span><span class="deriv">authority(n.)</span></div>
+   <div class="vrow"><span class="w">in contrast</span><span class="pos">phr.</span><span class="mean">대조적으로</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">a series of</span><span class="pos">phr.</span><span class="mean">일련의</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">competing</span><span class="pos">adj.</span><span class="mean">경쟁하는, 상충하는</span><span class="deriv">compete(v.)</span></div>
+   <div class="vrow"><span class="w">perspective</span><span class="pos">n.</span><span class="mean">관점, 시각</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">stress</span><span class="pos">v.</span><span class="mean">강조하다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">emphasis</span><span class="pos">n.</span><span class="mean">강조(점) (복수 emphases)</span><span class="deriv">emphasize(v.)</span></div>
+   <div class="vrow"><span class="w">readily</span><span class="pos">adv.</span><span class="mean">쉽게, 선뜻</span><span class="deriv">ready(adj.)</span></div>
+   <div class="vrow"><span class="w">resolve</span><span class="pos">v.</span><span class="mean">해결하다</span><span class="deriv">resolution(n.)</span></div>
+   <div class="vrow"><span class="w">be to (do)</span><span class="pos">phr.</span><span class="mean">~하려면, ~할 예정이다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">advocate</span><span class="pos">n.</span><span class="mean">옹호자, 지지자</span><span class="deriv">advocate(v.)</span></div>
+   <div class="vrow"><span class="w">get round to</span><span class="pos">phr.</span><span class="mean">(드디어) ~을 하게 되다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">fall back to</span><span class="pos">phr.</span><span class="mean">~로 되돌아가다/후퇴하다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">middle ground</span><span class="pos">phr.</span><span class="mean">중간 지대, 타협점</span><span class="deriv">—</span></div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p3-t4">
+  <div class="sec-h">전문해석</div>
+  <div class="trans">사회과학자들은 자연과학자들보다 합의에 이르기가 더 어렵다고 여긴다. 예컨대 물리학 최전선의 연구자들은 치열하게 논쟁할 수 있지만, 그 분야 학자들 사이에는 입문 물리학 교과서가 그 분야에서 받아들여지는 기본 지식을 권위 있게 진술할 수 있을 만큼 충분한 합의가 존재한다. 대조적으로 입문 사회과학 교재들은 흔히 그 주제를 일련의 서로 경쟁하는 관점들로 기술한다. 우리를 가르는 것을 강조하는 데에는 이점이 있다. 특정 강조점을 그 논리적 결론까지 밀고 나감으로써, 우리는 사회 세계의 이런저런 측면을 설명하려면 해결되어야 할 논쟁들을 쉽게 파악할 수 있다. 선거에 나선 정치인들처럼, 특정 학파의 옹호자들은 자신과 경쟁자 사이에 '뚜렷한 차이'를 두려고 한다. 그러나 권력을 잡은 정치인들처럼, 같은 옹호자들이 (단지 자기 식의 사회학을 광고하는 것이 아니라) 실제로 사회학을 하게 되면, 그들은 공통의 중간 지대로 되돌아가는 경향이 있다.</div>
+ </div>
+
+ <div class="tab-panel" id="p3-t5">
+  <div class="sec-h">주제 · 요지 · 구조</div>
+  <div class="topic-card"><div class="lab">주제 (Topic)</div><div class="body">사회과학의 합의 어려움, 차이 강조의 이점, 그리고 실제 연구에서의 공통 중간 지대로의 수렴</div></div>
+  <div class="topic-card"><div class="lab">요지 (Main Idea)</div><div class="body">사회과학은 자연과학보다 합의가 어려워 교재가 경쟁하는 관점들을 나열한다. 차이를 강조하는 것은 해결할 논쟁을 분명히 드러내는 이점이 있지만, 학자들은 실제 연구에서는 결국 공통의 중간 지대로 수렴하는 경향이 있다.</div></div>
+  <div class="flow">
+   <div class="step"><div class="s">대조</div><div class="t">사회과학은 자연과학보다 합의에 이르기 어렵다.</div></div>
+   <div class="step"><div class="s">부연</div><div class="t">물리학=충분한 합의 ↔ 사회과학=경쟁하는 관점들 나열.</div></div>
+   <div class="step"><div class="s">이점</div><div class="t">차이를 강조하면 해결할 논쟁을 분명히 드러낼 수 있다.</div></div>
+   <div class="step"><div class="s">반전</div><div class="t">선거 정치인처럼 차별화하나, 실제 연구 시 공통 중간 지대로 회귀.</div></div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p3-t6">
+  <div class="sec-h">변형문제</div>
+  <div class="mcq" id="p3q1" data-done="0">
+   <div class="q"><span class="qt">유형 1 · 주제 추론</span>이 글의 주제로 가장 적절한 것은?</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p3q1',0)">① 자연과학이 사회과학보다 우월한 학문인 이유</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p3q1',0)">② 사회과학 교재를 집필하는 올바른 방법</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p3q1',1)">③ 사회과학의 합의 어려움, 차이 강조의 이점, 그리고 실제 연구에서의 중간 지대로의 수렴</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p3q1',0)">④ 정치인과 학자가 협력해야 하는 필요성</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p3q1',0)">⑤ 물리학 교과서의 권위가 형성되는 과정</button>
+   <div class="exp" id="p3q1-e"><b>정답 ③</b> — 합의 어려움 → 차이 강조의 이점 → 실제 연구에서는 중간 지대로 수렴이라는 전체 흐름을 담는다.</div>
+   <button class="reset" onclick="resetQuiz('p3q1')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p3q2" data-done="0">
+   <div class="q"><span class="qt">유형 2 · 빈칸 추론</span>When the same advocates get round to doing sociology, they tend to fall back to a common ______.</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p3q2',0)">① battlefield</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p3q2',1)">② middle ground</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p3q2',0)">③ perspective</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p3q2',0)">④ authority</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p3q2',0)">⑤ conclusion</button>
+   <div class="exp" id="p3q2-e"><b>정답 ②</b> — 차별화하던 학자들이 실제 연구 시 공통의 '중간 지대(middle ground)'로 수렴한다는 흐름이다.</div>
+   <button class="reset" onclick="resetQuiz('p3q2')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p3q3" data-done="0">
+   <div class="q"><span class="qt">유형 3 · 어법</span>밑줄 친 부분 중 어법상 틀린 것은?<br>There ①are benefits to ②stress ③what ④divides ⑤us.</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p3q3',0)">① are</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p3q3',1)">② stress</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p3q3',0)">③ what</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p3q3',0)">④ divides</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p3q3',0)">⑤ us</button>
+   <div class="exp" id="p3q3-e"><b>정답 ②</b> — 여기서 to는 전치사이므로 동명사 stressing이 와야 한다(benefits to stressing).</div>
+   <button class="reset" onclick="resetQuiz('p3q3')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p3q4" data-done="0">
+   <div class="q"><span class="qt">유형 4 · 내용 불일치</span>이 글의 내용과 일치하지 <b>않는</b> 것은?</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p3q4',0)">① 사회과학은 자연과학보다 합의가 어렵다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p3q4',0)">② 물리학에는 교과서가 권위 있게 진술할 만큼 합의가 있다</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p3q4',1)">③ 사회과학 입문 교재는 단일한 합의된 관점을 제시한다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p3q4',0)">④ 차이를 강조하면 해결할 논쟁을 분명히 드러낼 수 있다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p3q4',0)">⑤ 학자들은 실제 연구에서 공통 중간 지대로 수렴하는 경향이 있다</button>
+   <div class="exp" id="p3q4-e"><b>정답 ③</b> — 사회과학 입문 교재는 단일 관점이 아니라 '경쟁하는 관점들(competing perspectives)'을 제시한다.</div>
+   <button class="reset" onclick="resetQuiz('p3q4')">↺ 다시풀기</button>
+  </div>
+  <div class="essay">
+   <div class="q">[서술형 1] 빈칸 요약</div>
+   <div class="cond">조건: 본문에서 한 단어씩 찾아 빈칸을 완성하시오.<br>Introductory social science texts present competing (1)__________, but when scholars actually do sociology they tend to fall back to a common (2)__________ ground.</div>
+   <textarea placeholder="(1) ___________  (2) ___________"></textarea>
+   <button class="toggle" onclick="toggleAns('p3e1')">모범답안 보기</button>
+   <div class="model" id="p3e1"><span class="ml">모범답안:</span> (1) perspectives &nbsp; (2) middle</div>
+  </div>
+  <div class="essay">
+   <div class="q">[서술형 2] 영작 서술</div>
+   <div class="cond">조건: 사회과학에서 '차이(우리를 가르는 것)를 강조하는 것'의 이점을 본문 근거로 완전한 영어 문장으로 쓰시오.</div>
+   <textarea placeholder="Write your answer in English."></textarea>
+   <button class="toggle" onclick="toggleAns('p3e2')">모범답안 보기</button>
+   <div class="model" id="p3e2"><span class="ml">모범답안:</span> By taking specific emphases to their logical conclusions, we can readily perceive the arguments that need to be resolved to explain aspects of the social world.</div>
+  </div>
+ </div>
+</div>
+
+<div class="passage" id="passage-4">
+ <div class="ptop">
+  <div class="tag">PASSAGE 12-13</div>
+  <h2>감정 개념의 발달 — 타고나는가, 언어로 만들어지는가</h2>
+  <div class="tabs">
+   <button class="tab-btn active" onclick="showTab(4,1)">① 전문</button>
+   <button class="tab-btn" onclick="showTab(4,2)">② 문장분석</button>
+   <button class="tab-btn" onclick="showTab(4,3)">③ 핵심단어·표현</button>
+   <button class="tab-btn" onclick="showTab(4,4)">④ 전문해석</button>
+   <button class="tab-btn" onclick="showTab(4,5)">⑤ 주제·요지</button>
+   <button class="tab-btn" onclick="showTab(4,6)">⑥ 변형문제</button>
+  </div>
+ </div>
+
+ <div class="tab-panel show" id="p4-t1">
+  <div class="full-box"><p>
+  <span class="snum">1</span>We experience emotions as different bodily sensations, such as a beating heart and sweaty palms; we recognize emotions in others by their facial expressions and behaviour.
+  <span class="snum">2</span>One prominent idea is that we are born with a fixed set of basic emotions that are universal within our species, notably happiness, sadness, fear, surprise, disgust and anger.
+  <span class="snum">3</span>Just as we attach the word gravity to our intuitive understanding about how objects move through space, we simply attach words to each of these innate and universal emotions once those words become available.
+  <span class="snum">4</span>An alternative view is that we make sense of the sensations we feel and the facial expressions we see only when we attach words to them ― we develop rather than inherit our emotional concepts.
+  <span class="snum">5</span>Key evidence is that children are unable to categorise facial expressions as representing different emotions until they have acquired a lexicon of words for emotions.
+  <span class="snum">6</span>Before having such words, faces that we might view as angry, sad or fearful are all categorised together as 'unpleasant'.
+  <span class="snum">7</span>By acquiring the words for different types of emotions while experiencing sensations or observing their expressions in others, we develop a set of concepts into which those feelings can be placed.
+  </p></div>
+ </div>
+
+ <div class="tab-panel" id="p4-t2">
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">1</span><span class="etext">We experience emotions as different bodily sensations, such as a beating heart and sweaty palms; we recognize emotions in others by their facial expressions and behaviour.</span></div>
+   <div class="literal"><span class="sl">We experience emotions as different bodily sensations ~ / we recognize emotions in others by their facial expressions and behaviour</span><span class="kr">우리는 감정을 다양한 신체 감각으로 경험한다 ~ / 타인의 감정은 표정과 행동으로 인식한다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">experience/recognize A as / by B</span> <span class="ex">▶ experience emotions as ~ / recognize ~ by ~</span></div>
+    <div class="gi"><span class="name">현재분사 형용사 / 세미콜론</span> <span class="ex">▶ a beating heart (뛰는 심장) ; 두 절 연결</span> <span class="pt">★ such as (예시 열거)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">2</span><span class="etext">One prominent idea is that we are born with a fixed set of basic emotions that are universal within our species, notably happiness, sadness, fear, surprise, disgust and anger.</span></div>
+   <div class="literal"><span class="sl">One prominent idea is that we are born with a fixed set of basic emotions / that are universal within our species, notably happiness ~ anger</span><span class="kr">한 두드러진 견해는 우리가 고정된 한 세트의 기본 감정을 갖고 태어난다는 것이다 / 종 내에서 보편적인, 특히 행복·슬픔·두려움·놀람·혐오·분노.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">보어 that절 / be born with</span> <span class="ex">▶ idea is that we are born with ~</span></div>
+    <div class="gi"><span class="name">주격 관계대명사 that</span> <span class="ex">▶ emotions that are universal</span> <span class="pt">★ notably (특히) + 예시 열거</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">3</span><span class="etext">Just as we attach the word gravity to our intuitive understanding about how objects move through space, we simply attach words to each of these innate and universal emotions once those words become available.</span></div>
+   <div class="literal"><span class="sl">Just as we attach the word gravity to ~ how objects move, / we simply attach words to each of these innate emotions / once those words become available</span><span class="kr">우리가 물체가 움직이는 방식에 대한 직관적 이해에 '중력'이라는 단어를 붙이듯 / 우리는 타고난 감정 각각에 단지 단어를 붙일 뿐이다 / 그 단어가 사용 가능해지면.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">Just as (꼭 ~처럼) / attach A to B</span> <span class="ex">▶ Just as we attach ~, we attach words ~</span></div>
+    <div class="gi"><span class="name">접속사 once (일단 ~하면) / 의문사절 how</span> <span class="ex">▶ once those words become available / how objects move</span> <span class="pt">★ each of + 복수명사</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">4</span><span class="etext">An alternative view is that we make sense of the sensations we feel and the facial expressions we see only when we attach words to them ― we develop rather than inherit our emotional concepts.</span></div>
+   <div class="literal"><span class="sl">An alternative view is that we make sense of the sensations (we feel) and the facial expressions (we see) only when we attach words to them ― / we develop rather than inherit our emotional concepts</span><span class="kr">대안적 견해는 우리가 느끼는 감각과 보는 표정을 오직 단어를 붙일 때에만 이해한다는 것이다 ― / 즉 우리는 감정 개념을 물려받는 게 아니라 발달시킨다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">목적격 관계대명사 생략</span> <span class="ex">▶ the sensations (that) we feel / expressions (that) we see</span></div>
+    <div class="gi"><span class="name">only when / A rather than B</span> <span class="ex">▶ only when ~ / develop rather than inherit</span> <span class="pt">★ make sense of (이해하다)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">5</span><span class="etext">Key evidence is that children are unable to categorise facial expressions as representing different emotions until they have acquired a lexicon of words for emotions.</span></div>
+   <div class="literal"><span class="sl">Key evidence is that children are unable to categorise facial expressions as representing different emotions / until they have acquired a lexicon of words for emotions</span><span class="kr">핵심 증거는 아이들이 표정을 서로 다른 감정을 나타내는 것으로 범주화하지 못한다는 점이다 / 감정 단어의 어휘를 습득하기 전까지는.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">be unable to V / categorise A as B</span> <span class="ex">▶ unable to categorise ~ as representing ~</span></div>
+    <div class="gi"><span class="name">until + 현재완료</span> <span class="ex">▶ until they have acquired ~</span> <span class="pt">★ representing (동명사: 나타내는 것)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">6</span><span class="etext">Before having such words, faces that we might view as angry, sad or fearful are all categorised together as 'unpleasant'.</span></div>
+   <div class="literal"><span class="sl">Before having such words, / faces that we might view as angry, sad or fearful are all categorised together as 'unpleasant'</span><span class="kr">그런 단어를 갖기 전에는 / 화난·슬픈·두려운 것으로 볼 법한 얼굴들이 모두 '불쾌한' 것으로 함께 범주화된다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">Before + 동명사 / 목적격 관계대명사 that</span> <span class="ex">▶ Before having ~ / faces that we view as ~</span></div>
+    <div class="gi"><span class="name">수동태 (are categorised)</span> <span class="ex">▶ faces ~ are all categorised as 'unpleasant'</span> <span class="pt">★ 주어 faces(복수) → are</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">7</span><span class="etext">By acquiring the words for different types of emotions while experiencing sensations or observing their expressions in others, we develop a set of concepts into which those feelings can be placed.</span></div>
+   <div class="literal"><span class="sl">By acquiring the words ~ while experiencing sensations or observing their expressions, / we develop a set of concepts into which those feelings can be placed</span><span class="kr">감각을 경험하거나 타인의 표정을 관찰하면서 감정 단어를 습득함으로써 / 우리는 그 감정들을 담을 수 있는 개념의 집합을 발달시킨다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">By + 동명사 (수단) / while + 분사</span> <span class="ex">▶ By acquiring ~ while experiencing ~ or observing ~</span></div>
+    <div class="gi"><span class="name">전치사 + 관계대명사 (into which)</span> <span class="ex">▶ concepts into which those feelings can be placed</span> <span class="pt">★ place A into B의 수동 변형</span></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p4-t3">
+  <div class="sec-h">핵심단어 · 표현</div>
+  <div class="vocab">
+   <div class="vrow"><span class="w">bodily sensation</span><span class="pos">phr.</span><span class="mean">신체 감각</span><span class="deriv">sense(n.)</span></div>
+   <div class="vrow"><span class="w">recognize</span><span class="pos">v.</span><span class="mean">인식하다, 알아보다</span><span class="deriv">recognition(n.)</span></div>
+   <div class="vrow"><span class="w">facial expression</span><span class="pos">phr.</span><span class="mean">표정</span><span class="deriv">face(n.)</span></div>
+   <div class="vrow"><span class="w">prominent</span><span class="pos">adj.</span><span class="mean">두드러진, 저명한</span><span class="deriv">prominence(n.)</span></div>
+   <div class="vrow"><span class="w">be born with</span><span class="pos">phr.</span><span class="mean">~을 갖고 태어나다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">universal</span><span class="pos">adj.</span><span class="mean">보편적인</span><span class="deriv">universe(n.)</span></div>
+   <div class="vrow"><span class="w">species</span><span class="pos">n.</span><span class="mean">(생물의) 종</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">notably</span><span class="pos">adv.</span><span class="mean">특히, 눈에 띄게</span><span class="deriv">notable(adj.)</span></div>
+   <div class="vrow"><span class="w">disgust</span><span class="pos">n.</span><span class="mean">혐오, 역겨움</span><span class="deriv">disgusting(adj.)</span></div>
+   <div class="vrow"><span class="w">attach A to B</span><span class="pos">phr.</span><span class="mean">A를 B에 붙이다</span><span class="deriv">attachment(n.)</span></div>
+   <div class="vrow"><span class="w">intuitive</span><span class="pos">adj.</span><span class="mean">직관적인</span><span class="deriv">intuition(n.)</span></div>
+   <div class="vrow"><span class="w">innate</span><span class="pos">adj.</span><span class="mean">타고난, 선천적인</span><span class="deriv">↔ acquired</span></div>
+   <div class="vrow"><span class="w">once</span><span class="pos">conj.</span><span class="mean">일단 ~하면</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">alternative</span><span class="pos">adj.</span><span class="mean">대안적인</span><span class="deriv">alternate(v.)</span></div>
+   <div class="vrow"><span class="w">make sense of</span><span class="pos">phr.</span><span class="mean">~을 이해하다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">inherit</span><span class="pos">v.</span><span class="mean">물려받다, 유전되다</span><span class="deriv">↔ develop, inheritance(n.)</span></div>
+   <div class="vrow"><span class="w">categorise</span><span class="pos">v.</span><span class="mean">범주화하다, 분류하다</span><span class="deriv">category(n.)</span></div>
+   <div class="vrow"><span class="w">represent</span><span class="pos">v.</span><span class="mean">나타내다, 대표하다</span><span class="deriv">representation(n.)</span></div>
+   <div class="vrow"><span class="w">acquire</span><span class="pos">v.</span><span class="mean">습득하다, 얻다</span><span class="deriv">acquisition(n.)</span></div>
+   <div class="vrow"><span class="w">lexicon</span><span class="pos">n.</span><span class="mean">어휘(집), 사전</span><span class="deriv">lexical(adj.)</span></div>
+   <div class="vrow"><span class="w">unpleasant</span><span class="pos">adj.</span><span class="mean">불쾌한</span><span class="deriv">↔ pleasant</span></div>
+   <div class="vrow"><span class="w">observe</span><span class="pos">v.</span><span class="mean">관찰하다</span><span class="deriv">observation(n.)</span></div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p4-t4">
+  <div class="sec-h">전문해석</div>
+  <div class="trans">우리는 감정을 뛰는 심장과 땀 난 손바닥 같은 다양한 신체 감각으로 경험하며, 타인의 감정은 그들의 표정과 행동을 통해 인식한다. 한 두드러진 견해는, 우리가 종 안에서 보편적인 고정된 한 세트의 기본 감정 — 특히 행복·슬픔·두려움·놀람·혐오·분노 — 을 가지고 태어난다는 것이다. 우리가 물체가 공간 속에서 어떻게 움직이는지에 대한 직관적 이해에 '중력'이라는 단어를 붙이는 것과 꼭 마찬가지로, 우리는 그 단어들이 사용 가능해지면 이 타고나고 보편적인 감정 각각에 단지 단어를 붙일 뿐이다. 대안적 견해는, 우리가 느끼는 감각과 보는 표정을 오직 거기에 단어를 붙일 때에만 비로소 이해하게 된다는 것이다 ― 즉 우리는 감정 개념을 물려받는 것이 아니라 발달시킨다. 핵심 증거는, 아이들이 감정을 가리키는 단어들의 어휘를 습득하기 전까지는 표정을 서로 다른 감정을 나타내는 것으로 범주화하지 못한다는 점이다. 그런 단어를 갖기 전에는, 우리가 화난·슬픈·두려운 것으로 볼 법한 얼굴들이 모두 '불쾌한' 것으로 한데 묶여 범주화된다. 감각을 경험하거나 타인에게서 그 표현을 관찰하면서 서로 다른 유형의 감정에 대한 단어를 습득함으로써, 우리는 그 감정들을 담을 수 있는 개념의 집합을 발달시킨다.</div>
+ </div>
+
+ <div class="tab-panel" id="p4-t5">
+  <div class="sec-h">주제 · 요지 · 구조</div>
+  <div class="topic-card"><div class="lab">주제 (Topic)</div><div class="body">감정 개념은 타고나는 것인가, 아니면 언어 습득을 통해 발달하는 것인가</div></div>
+  <div class="topic-card"><div class="lab">요지 (Main Idea)</div><div class="body">감정에 대한 두 견해가 있다. 하나는 보편적 기본 감정을 타고나 단어만 붙인다는 것이고, 다른 하나는 단어를 붙일 때 비로소 감각·표정을 이해하므로 감정 개념을 발달시킨다는 것이다. 아이들이 감정 어휘 습득 전에는 표정을 구분 못 하고 '불쾌함'으로만 묶는다는 점이 후자의 증거다.</div></div>
+  <div class="flow">
+   <div class="step"><div class="s">도입</div><div class="t">감정은 신체 감각으로 경험하고 표정·행동으로 인식한다.</div></div>
+   <div class="step"><div class="s">견해1</div><div class="t">보편적 기본 감정을 타고나며, 단어는 나중에 붙일 뿐이다.</div></div>
+   <div class="step"><div class="s">견해2</div><div class="t">단어를 붙일 때 비로소 이해 → 감정 개념을 '발달'시킨다.</div></div>
+   <div class="step"><div class="s">증거·결론</div><div class="t">어휘 습득 전 아동은 표정을 '불쾌함'으로만 묶음 → 단어 습득이 개념 집합을 형성.</div></div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p4-t6">
+  <div class="sec-h">변형문제</div>
+  <div class="mcq" id="p4q1" data-done="0">
+   <div class="q"><span class="qt">유형 1 · 주제 추론</span>이 글의 주제로 가장 적절한 것은?</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p4q1',0)">① 기본 감정의 종류와 그에 따른 신체 반응</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p4q1',0)">② 표정으로 타인의 감정을 읽는 효과적인 방법</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p4q1',1)">③ 감정 개념이 타고나는지, 언어 습득으로 발달하는지에 관한 두 견해</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p4q1',0)">④ 아동의 일반적인 언어 발달 단계</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p4q1',0)">⑤ 보편적 감정이 문화마다 다르게 나타나는 이유</button>
+   <div class="exp" id="p4q1-e"><b>정답 ③</b> — '타고난 기본 감정' 견해와 '언어로 발달하는 감정 개념' 견해를 대비하고 후자의 증거를 제시한다.</div>
+   <button class="reset" onclick="resetQuiz('p4q1')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p4q2" data-done="0">
+   <div class="q"><span class="qt">유형 2 · 빈칸 추론</span>An alternative view is that ... we ______ rather than inherit our emotional concepts.</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p4q2',0)">① hide</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p4q2',1)">② develop</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p4q2',0)">③ forget</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p4q2',0)">④ share</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p4q2',0)">⑤ destroy</button>
+   <div class="exp" id="p4q2-e"><b>정답 ②</b> — 단어를 붙여 이해한다는 견해이므로 '물려받기(inherit)'가 아니라 '발달시킨다(develop)'와 대비된다.</div>
+   <button class="reset" onclick="resetQuiz('p4q2')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p4q3" data-done="0">
+   <div class="q"><span class="qt">유형 3 · 어법</span>밑줄 친 부분 중 어법상 틀린 것은?<br>Before ①having such words, faces ②that we might view as angry, sad or fearful ③is all ④categorised together ⑤as 'unpleasant'.</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p4q3',0)">① having</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p4q3',0)">② that</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p4q3',1)">③ is</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p4q3',0)">④ categorised</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p4q3',0)">⑤ as</button>
+   <div class="exp" id="p4q3-e"><b>정답 ③</b> — 주어가 faces(복수)이므로 is가 아니라 are가 되어야 한다.</div>
+   <button class="reset" onclick="resetQuiz('p4q3')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p4q4" data-done="0">
+   <div class="q"><span class="qt">유형 4 · 내용 불일치</span>이 글의 내용과 일치하지 <b>않는</b> 것은?</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p4q4',0)">① 우리는 감정을 신체 감각으로 경험한다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p4q4',0)">② 한 견해는 보편적 기본 감정을 타고난다고 본다</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p4q4',1)">③ 아이들은 감정 어휘를 습득하기 전에도 표정을 감정별로 정확히 구분한다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p4q4',0)">④ 대안적 견해는 감정 개념을 발달시킨다고 본다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p4q4',0)">⑤ 단어 습득으로 감정을 담을 개념 집합이 발달한다</button>
+   <div class="exp" id="p4q4-e"><b>정답 ③</b> — 어휘 습득 전 아이들은 표정을 구분하지 못하고 모두 '불쾌함'으로 묶는다.</div>
+   <button class="reset" onclick="resetQuiz('p4q4')">↺ 다시풀기</button>
+  </div>
+  <div class="essay">
+   <div class="q">[서술형 1] 빈칸 요약</div>
+   <div class="cond">조건: 본문에서 한 단어씩 찾아 빈칸을 완성하시오.<br>According to the alternative view, we (1)__________ rather than inherit our emotional concepts by (2)__________ words for emotions.</div>
+   <textarea placeholder="(1) ___________  (2) ___________"></textarea>
+   <button class="toggle" onclick="toggleAns('p4e1')">모범답안 보기</button>
+   <div class="model" id="p4e1"><span class="ml">모범답안:</span> (1) develop &nbsp; (2) acquiring</div>
+  </div>
+  <div class="essay">
+   <div class="q">[서술형 2] 영작 서술</div>
+   <div class="cond">조건: 아이들이 감정 어휘를 습득하기 전에는 표정을 어떻게 범주화하는지 본문 근거로 완전한 영어 문장으로 쓰시오.</div>
+   <textarea placeholder="Write your answer in English."></textarea>
+   <button class="toggle" onclick="toggleAns('p4e2')">모범답안 보기</button>
+   <div class="model" id="p4e2"><span class="ml">모범답안:</span> Before having such words, faces that we might view as angry, sad or fearful are all categorised together as 'unpleasant'.</div>
+  </div>
+ </div>
+</div>
+
+<div class="passage" id="passage-5">
+ <div class="ptop">
+  <div class="tag">PASSAGE 12-14</div>
+  <h2>동기화된 추론(motivated reasoning) — 편향 없는 합리성이라는 환상</h2>
+  <div class="tabs">
+   <button class="tab-btn active" onclick="showTab(5,1)">① 전문</button>
+   <button class="tab-btn" onclick="showTab(5,2)">② 문장분석</button>
+   <button class="tab-btn" onclick="showTab(5,3)">③ 핵심단어·표현</button>
+   <button class="tab-btn" onclick="showTab(5,4)">④ 전문해석</button>
+   <button class="tab-btn" onclick="showTab(5,5)">⑤ 주제·요지</button>
+   <button class="tab-btn" onclick="showTab(5,6)">⑥ 변형문제</button>
+  </div>
+ </div>
+
+ <div class="tab-panel show" id="p5-t1">
+  <div class="full-box"><p>
+  <span class="snum">1</span>Everyone likes to think of themselves as behaving in an unbiased fashion-most of the time.
+  <span class="snum">2</span>We all view ourselves similar to the blindfolded statue of Lady Justice evaluating competing claims without bias, emotions, or motivations.
+  <span class="snum">3</span>And yet, overwhelming psychological research suggests that such unbiased rationality is actually a fairly elusive quality in humans.
+  <span class="snum">4</span>Much of the time people are on automatic pilot.
+  <span class="snum">5</span>In other words, individuals are acting without reflection more often than they are thinking carefully and deliberately.
+  <span class="snum">6</span>The rest of the time, even as individuals are trying their best to think through issues, motivational goals may bias their thought processes and bias their reasoning.
+  <span class="snum">7</span>Ziva Kunda, who coined the term "motivated reasoning" to describe this phenomenon, explained that although individuals try to make well-thought-out decisions, use available evidence, and look at both sides of an issue, the process is often tainted by motivations that may be unknown to them.
+  <span class="snum">8</span>Individuals' motivations may direct them to attend more carefully to some information while ignoring other relevant facts.
+  <span class="snum">9</span>Or they may use different strategies to evaluate information they prefer to be correct while at the same time being hypercritical of flaws in information they prefer to be wrong.
+  </p></div>
+ </div>
+
+ <div class="tab-panel" id="p5-t2">
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">1</span><span class="etext">Everyone likes to think of themselves as behaving in an unbiased fashion-most of the time.</span></div>
+   <div class="literal"><span class="sl">Everyone likes to think of themselves as behaving in an unbiased fashion / most of the time</span><span class="kr">모든 사람은 자신이 편향되지 않은 방식으로 행동한다고 생각하기를 좋아한다 / 대부분의 경우.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">think of A as + 동명사</span> <span class="ex">▶ think of themselves as behaving ~</span></div>
+    <div class="gi"><span class="ex">▶ like to V / in a(n) ~ fashion (~한 방식으로)</span> <span class="pt">★ everyone을 받는 재귀 themselves</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">2</span><span class="etext">We all view ourselves similar to the blindfolded statue of Lady Justice evaluating competing claims without bias, emotions, or motivations.</span></div>
+   <div class="literal"><span class="sl">We all view ourselves similar to the blindfolded statue of Lady Justice / evaluating competing claims without bias, emotions, or motivations</span><span class="kr">우리 모두는 자신을 눈을 가린 정의의 여신상과 비슷하다고 여긴다 / 편향·감정·동기 없이 상충하는 주장을 평가하는.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">과거분사 / 현재분사 수식</span> <span class="ex">▶ blindfolded statue / statue ~ evaluating ~</span></div>
+    <div class="gi"><span class="ex">▶ view A similar to B / without ~ (~ 없이)</span> <span class="pt">★ competing claims (상충하는 주장)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">3</span><span class="etext">And yet, overwhelming psychological research suggests that such unbiased rationality is actually a fairly elusive quality in humans.</span></div>
+   <div class="literal"><span class="sl">And yet, overwhelming psychological research suggests / that such unbiased rationality is actually a fairly elusive quality in humans</span><span class="kr">그렇지만 압도적인 심리학 연구는 시사한다 / 그런 편향 없는 합리성이 실제로는 인간에게 상당히 찾기 어려운 자질임을.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">suggest that 명사절</span> <span class="ex">▶ suggests that ~ is ~</span></div>
+    <div class="gi"><span class="ex">▶ And yet (그렇지만, 역접)</span> <span class="pt">★ elusive (손에 잡히지 않는)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">4</span><span class="etext">Much of the time people are on automatic pilot.</span></div>
+   <div class="literal"><span class="sl">Much of the time / people are on automatic pilot</span><span class="kr">많은 경우 / 사람들은 자동 조종 상태에 있다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">on automatic pilot (관용)</span> <span class="ex">▶ 무의식·자동 반응 상태에 있다</span></div>
+    <div class="gi"><span class="ex">▶ Much of the time (많은 경우)</span> <span class="pt">★ 핵심 비유 (자동 조종)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">5</span><span class="etext">In other words, individuals are acting without reflection more often than they are thinking carefully and deliberately.</span></div>
+   <div class="literal"><span class="sl">individuals are acting without reflection / more often than they are thinking carefully and deliberately</span><span class="kr">개인들은 성찰 없이 행동한다 / 신중하고 의도적으로 사고하는 것보다 더 자주.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">비교 (more often than)</span> <span class="ex">▶ acting ~ more often than ~ thinking ~</span></div>
+    <div class="gi"><span class="ex">▶ without reflection / deliberately (의도적으로)</span> <span class="pt">★ In other words (다시 말해)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">6</span><span class="etext">The rest of the time, even as individuals are trying their best to think through issues, motivational goals may bias their thought processes and bias their reasoning.</span></div>
+   <div class="literal"><span class="sl">even as individuals are trying their best to think through issues, / motivational goals may bias their thought processes and bias their reasoning</span><span class="kr">개인들이 문제를 충분히 숙고하려 최선을 다하는 동안에도 / 동기적 목표가 사고 과정과 추론을 편향시킬 수 있다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">even as (~하는 동안에도)</span> <span class="ex">▶ even as individuals are trying ~</span></div>
+    <div class="gi"><span class="name">동사 bias 병렬</span> <span class="ex">▶ bias ~ and bias ~ / think through (충분히 숙고하다)</span> <span class="pt">★ try one's best to V</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">7</span><span class="etext">Ziva Kunda, who coined the term "motivated reasoning" to describe this phenomenon, explained that although individuals try to make well-thought-out decisions, use available evidence, and look at both sides of an issue, the process is often tainted by motivations that may be unknown to them.</span></div>
+   <div class="literal"><span class="sl">Ziva Kunda, who coined the term "motivated reasoning" ~, explained that although individuals try to ~, the process is often tainted by motivations that may be unknown to them</span><span class="kr">'동기화된 추론'이라는 용어를 만든 지바 쿤다는, 개인들이 ~ 노력하더라도 그 과정이 흔히 자신도 모르는 동기에 의해 오염된다고 설명했다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">주격 관계대명사 who (삽입) / explain that</span> <span class="ex">▶ Kunda, who coined ~, explained that ~</span></div>
+    <div class="gi"><span class="name">although + 동사 병렬 / 수동 be tainted by</span> <span class="ex">▶ although ~ try, use, and look ~ / the process is tainted by motivations that ~</span> <span class="pt">★ coin the term (용어를 만들다)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">8</span><span class="etext">Individuals' motivations may direct them to attend more carefully to some information while ignoring other relevant facts.</span></div>
+   <div class="literal"><span class="sl">Individuals' motivations may direct them to attend more carefully to some information / while ignoring other relevant facts</span><span class="kr">개인의 동기는 어떤 정보에는 더 주의 깊게 주목하게 만들 수 있다 / 다른 관련 사실은 무시하면서.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">direct A to V</span> <span class="ex">▶ direct them to attend ~ (그들이 주목하게 하다)</span></div>
+    <div class="gi"><span class="name">while + 분사 (동시상황)</span> <span class="ex">▶ while ignoring other relevant facts</span> <span class="pt">★ attend to (~에 주목하다)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">9</span><span class="etext">Or they may use different strategies to evaluate information they prefer to be correct while at the same time being hypercritical of flaws in information they prefer to be wrong.</span></div>
+   <div class="literal"><span class="sl">Or they may use different strategies to evaluate information (they prefer to be correct) / while at the same time being hypercritical of flaws in information (they prefer to be wrong)</span><span class="kr">또는 자신이 옳기를 바라는 정보를 평가하는 데 다른 전략을 쓸 수도 있다 / 동시에 자신이 틀리기를 바라는 정보의 결함에는 지나치게 비판적이면서.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">to부정사(목적) / 목적격 관계대명사 생략</span> <span class="ex">▶ to evaluate information (that) they prefer ~</span></div>
+    <div class="gi"><span class="name">while + being (분사) / hypercritical of</span> <span class="ex">▶ while being hypercritical of flaws ~</span> <span class="pt">★ prefer A to be B</span></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p5-t3">
+  <div class="sec-h">핵심단어 · 표현</div>
+  <div class="vocab">
+   <div class="vrow"><span class="w">unbiased</span><span class="pos">adj.</span><span class="mean">편향되지 않은, 공정한</span><span class="deriv">↔ biased</span></div>
+   <div class="vrow"><span class="w">fashion</span><span class="pos">n.</span><span class="mean">방식, 방법</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">blindfolded</span><span class="pos">adj.</span><span class="mean">눈을 가린</span><span class="deriv">blindfold(v./n.)</span></div>
+   <div class="vrow"><span class="w">evaluate</span><span class="pos">v.</span><span class="mean">평가하다</span><span class="deriv">evaluation(n.)</span></div>
+   <div class="vrow"><span class="w">competing claims</span><span class="pos">phr.</span><span class="mean">상충하는 주장</span><span class="deriv">compete(v.)</span></div>
+   <div class="vrow"><span class="w">bias</span><span class="pos">n./v.</span><span class="mean">편향; 편향시키다</span><span class="deriv">biased(adj.)</span></div>
+   <div class="vrow"><span class="w">overwhelming</span><span class="pos">adj.</span><span class="mean">압도적인</span><span class="deriv">overwhelm(v.)</span></div>
+   <div class="vrow"><span class="w">rationality</span><span class="pos">n.</span><span class="mean">합리성</span><span class="deriv">rational(adj.)</span></div>
+   <div class="vrow"><span class="w">elusive</span><span class="pos">adj.</span><span class="mean">손에 잡히지 않는, 규정하기 어려운</span><span class="deriv">elude(v.)</span></div>
+   <div class="vrow"><span class="w">on automatic pilot</span><span class="pos">phr.</span><span class="mean">자동 조종(무의식) 상태인</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">reflection</span><span class="pos">n.</span><span class="mean">성찰, 숙고</span><span class="deriv">reflect(v.)</span></div>
+   <div class="vrow"><span class="w">deliberately</span><span class="pos">adv.</span><span class="mean">의도적으로, 신중히</span><span class="deriv">deliberate(adj.)</span></div>
+   <div class="vrow"><span class="w">think through</span><span class="pos">phr.</span><span class="mean">충분히 숙고하다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">coin (a term)</span><span class="pos">v.</span><span class="mean">(용어를) 만들어 내다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">phenomenon</span><span class="pos">n.</span><span class="mean">현상 (복수 phenomena)</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">well-thought-out</span><span class="pos">adj.</span><span class="mean">심사숙고한</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">taint</span><span class="pos">v.</span><span class="mean">오염시키다, 더럽히다</span><span class="deriv">tainted(adj.)</span></div>
+   <div class="vrow"><span class="w">direct A to V</span><span class="pos">phr.</span><span class="mean">A가 ~하도록 이끌다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">attend to</span><span class="pos">phr.</span><span class="mean">~에 주목하다, 신경 쓰다</span><span class="deriv">attention(n.)</span></div>
+   <div class="vrow"><span class="w">relevant</span><span class="pos">adj.</span><span class="mean">관련 있는</span><span class="deriv">relevance(n.)</span></div>
+   <div class="vrow"><span class="w">hypercritical</span><span class="pos">adj.</span><span class="mean">지나치게 비판적인</span><span class="deriv">critical(adj.)</span></div>
+   <div class="vrow"><span class="w">flaw</span><span class="pos">n.</span><span class="mean">결함, 흠</span><span class="deriv">flawed(adj.)</span></div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p5-t4">
+  <div class="sec-h">전문해석</div>
+  <div class="trans">모든 사람은 대부분의 경우 자신이 편향되지 않은 방식으로 행동한다고 생각하기를 좋아한다. 우리 모두는 자신을, 편향이나 감정, 동기 없이 상충하는 주장을 평가하는, 눈을 가린 정의의 여신상과 비슷하다고 여긴다. 그렇지만 압도적으로 많은 심리학 연구는 그러한 편향되지 않은 합리성이 실제로는 인간에게 상당히 찾아보기 힘든 자질임을 시사한다. 많은 경우 사람들은 자동 조종 상태에 있다. 다시 말해, 개인들은 신중하고 의도적으로 사고하기보다는 성찰 없이 행동하는 경우가 더 많다. 나머지 경우에는, 개인들이 문제를 충분히 숙고하려 최선을 다하는 동안에도, 동기적 목표가 그들의 사고 과정과 추론을 편향시킬 수 있다. 이 현상을 기술하기 위해 '동기화된 추론'이라는 용어를 만든 지바 쿤다는, 개인들이 심사숙고한 결정을 내리고 가용한 증거를 사용하며 사안의 양면을 살피려 노력하더라도, 그 과정이 흔히 자신도 알지 못하는 동기에 의해 오염된다고 설명했다. 개인의 동기는 그들이 어떤 정보에는 더 주의 깊게 주목하게 하면서 다른 관련 사실은 무시하게 만들 수 있다. 또는 자신이 옳기를 바라는 정보를 평가할 때에는 다른 전략을 사용하면서, 동시에 자신이 틀리기를 바라는 정보의 결함에는 지나치게 비판적일 수도 있다.</div>
+ </div>
+
+ <div class="tab-panel" id="p5-t5">
+  <div class="sec-h">주제 · 요지 · 구조</div>
+  <div class="topic-card"><div class="lab">주제 (Topic)</div><div class="body">편향 없는 합리성이라는 환상과, 동기가 추론을 왜곡하는 '동기화된 추론'</div></div>
+  <div class="topic-card"><div class="lab">요지 (Main Idea)</div><div class="body">사람들은 자신이 공정하다고 믿지만, 실제로는 대부분 무의식적으로 행동하거나 노력할 때조차 동기가 사고를 편향시킨다. 쿤다의 '동기화된 추론'처럼, 사람들은 원하는 결론에 유리하게 정보를 취사선택하고 평가한다.</div></div>
+  <div class="flow">
+   <div class="step"><div class="s">통념</div><div class="t">사람들은 자신을 편향 없는 '정의의 여신'처럼 공정하다고 여긴다.</div></div>
+   <div class="step"><div class="s">반박</div><div class="t">연구: 편향 없는 합리성은 인간에게 매우 드문 자질.</div></div>
+   <div class="step"><div class="s">근거</div><div class="t">대개 무의식적(자동 조종) 행동, 노력해도 동기가 사고를 편향.</div></div>
+   <div class="step"><div class="s">개념·예시</div><div class="t">쿤다의 '동기화된 추론' — 선택적 주목과 이중 잣대.</div></div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p5-t6">
+  <div class="sec-h">변형문제</div>
+  <div class="mcq" id="p5q1" data-done="0">
+   <div class="q"><span class="qt">유형 1 · 주제 추론</span>이 글의 주제로 가장 적절한 것은?</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p5q1',0)">① 정의의 여신상이 상징하는 공정성의 가치</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p5q1',0)">② 신중한 의사결정을 위한 증거 활용법</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p5q1',1)">③ 편향 없는 합리성은 환상이며 동기가 추론을 왜곡한다는 '동기화된 추론'</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p5q1',0)">④ 심리학 연구의 신뢰성을 높이는 방법</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p5q1',0)">⑤ 자동적 사고와 의도적 사고의 균형을 잡는 법</button>
+   <div class="exp" id="p5q1-e"><b>정답 ③</b> — 사람들은 스스로 공정하다고 믿지만 동기가 사고·추론을 편향시킨다는 '동기화된 추론'이 핵심이다.</div>
+   <button class="reset" onclick="resetQuiz('p5q1')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p5q2" data-done="0">
+   <div class="q"><span class="qt">유형 2 · 빈칸 추론</span>Overwhelming research suggests that such unbiased rationality is actually a fairly ______ quality in humans.</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p5q2',0)">① common</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p5q2',1)">② elusive</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p5q2',0)">③ harmful</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p5q2',0)">④ permanent</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p5q2',0)">⑤ measurable</button>
+   <div class="exp" id="p5q2-e"><b>정답 ②</b> — 이어지는 내용이 편향 없는 합리성이 인간에게 '드물고 찾기 어려운(elusive)' 자질임을 뒷받침한다.</div>
+   <button class="reset" onclick="resetQuiz('p5q2')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p5q3" data-done="0">
+   <div class="q"><span class="qt">유형 3 · 어법</span>밑줄 친 부분 중 어법상 틀린 것은?<br>Motivations may direct them ①to attend more carefully to some information ②while ③ignore other relevant facts ④that ⑤are important.</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p5q3',0)">① to attend</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p5q3',0)">② while</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p5q3',1)">③ ignore</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p5q3',0)">④ that</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p5q3',0)">⑤ are</button>
+   <div class="exp" id="p5q3-e"><b>정답 ③</b> — while 뒤의 분사구문이므로 ignore가 아니라 ignoring이 되어야 한다.</div>
+   <button class="reset" onclick="resetQuiz('p5q3')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p5q4" data-done="0">
+   <div class="q"><span class="qt">유형 4 · 내용 불일치</span>이 글의 내용과 일치하지 <b>않는</b> 것은?</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p5q4',0)">① 사람들은 자신이 공정하게 행동한다고 믿고 싶어 한다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p5q4',0)">② 연구에 따르면 편향 없는 합리성은 인간에게 드물다</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p5q4',1)">③ 사람들은 대부분의 시간 동안 신중하고 의도적으로 사고한다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p5q4',0)">④ 동기는 사고 과정과 추론을 편향시킬 수 있다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p5q4',0)">⑤ 사람들은 원하는 정보와 원치 않는 정보에 다른 잣대를 적용한다</button>
+   <div class="exp" id="p5q4-e"><b>정답 ③</b> — 사람들은 대개 성찰 없이 '자동 조종(automatic pilot)' 상태로 행동한다고 했다.</div>
+   <button class="reset" onclick="resetQuiz('p5q4')">↺ 다시풀기</button>
+  </div>
+  <div class="essay">
+   <div class="q">[서술형 1] 빈칸 요약</div>
+   <div class="cond">조건: 본문에서 한 단어씩 찾아 빈칸을 완성하시오.<br>Although people believe they are (1)__________, research shows that their reasoning is often (2)__________ by motivations that may be unknown to them.</div>
+   <textarea placeholder="(1) ___________  (2) ___________"></textarea>
+   <button class="toggle" onclick="toggleAns('p5e1')">모범답안 보기</button>
+   <div class="model" id="p5e1"><span class="ml">모범답안:</span> (1) unbiased &nbsp; (2) tainted</div>
+  </div>
+  <div class="essay">
+   <div class="q">[서술형 2] 영작 서술</div>
+   <div class="cond">조건: '동기화된 추론'에서 사람들이 원하는 정보와 원치 않는 정보를 어떻게 다르게 다루는지 본문 근거로 완전한 영어 문장으로 쓰시오.</div>
+   <textarea placeholder="Write your answer in English."></textarea>
+   <button class="toggle" onclick="toggleAns('p5e2')">모범답안 보기</button>
+   <div class="model" id="p5e2"><span class="ml">모범답안:</span> People use different strategies to evaluate information they prefer to be correct while being hypercritical of flaws in information they prefer to be wrong.</div>
+  </div>
+ </div>
+</div>
+
+<div class="passage" id="passage-6">
+ <div class="ptop">
+  <div class="tag">PASSAGE 12-15</div>
+  <h2>영업비밀 보호법 — 특허와 다른 방식의 혁신 촉진</h2>
+  <div class="tabs">
+   <button class="tab-btn active" onclick="showTab(6,1)">① 전문</button>
+   <button class="tab-btn" onclick="showTab(6,2)">② 문장분석</button>
+   <button class="tab-btn" onclick="showTab(6,3)">③ 핵심단어·표현</button>
+   <button class="tab-btn" onclick="showTab(6,4)">④ 전문해석</button>
+   <button class="tab-btn" onclick="showTab(6,5)">⑤ 주제·요지</button>
+   <button class="tab-btn" onclick="showTab(6,6)">⑥ 변형문제</button>
+  </div>
+ </div>
+
+ <div class="tab-panel show" id="p6-t1">
+  <div class="full-box"><p>
+  <span class="snum">1</span>Trade secret law aims to promote innovation, although it accomplishes this objective in a very different manner than patent protection.
+  <span class="snum">2</span>Notwithstanding the advantages of obtaining a patent, many innovators prefer to protect their innovation through secrecy.
+  <span class="snum">3</span>They may believe that the cost and delay of seeking a patent are too great or that secrecy better protects their investment and increases their profit.
+  <span class="snum">4</span>They might also believe that the invention can best be utilized over a longer period of time than a patent would allow.
+  <span class="snum">5</span>Without any special legal protection for trade secrets, however, the secretive inventor risks that an employee or contractor will disclose the proprietary information.
+  <span class="snum">6</span>Once the idea is released, it will be "free as the air" under the background norms of a free market economy.
+  <span class="snum">7</span>Such a predicament would lead any inventor seeking to rely upon secrecy to spend an inordinate amount of resources building high and impassable fences around their research facilities and greatly limiting the number of people with access to the proprietary information.
+  </p></div>
+ </div>
+
+ <div class="tab-panel" id="p6-t2">
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">1</span><span class="etext">Trade secret law aims to promote innovation, although it accomplishes this objective in a very different manner than patent protection.</span></div>
+   <div class="literal"><span class="sl">Trade secret law aims to promote innovation, / although it accomplishes this objective in a very different manner than patent protection</span><span class="kr">영업비밀법은 혁신을 촉진하는 것을 목표로 한다 / 비록 특허 보호와는 매우 다른 방식으로 이 목표를 달성하지만.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">aim to V (~을 목표로 하다)</span> <span class="ex">▶ aims to promote innovation</span></div>
+    <div class="gi"><span class="name">although 양보 / in a ~ manner than</span> <span class="ex">▶ although it accomplishes ~ in a different manner than ~</span> <span class="pt">★ objective = this objective(목표)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">2</span><span class="etext">Notwithstanding the advantages of obtaining a patent, many innovators prefer to protect their innovation through secrecy.</span></div>
+   <div class="literal"><span class="sl">Notwithstanding the advantages of obtaining a patent, / many innovators prefer to protect their innovation through secrecy</span><span class="kr">특허를 얻는 것의 이점에도 불구하고 / 많은 혁신가는 비밀 유지를 통해 자신의 혁신을 보호하기를 선호한다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">Notwithstanding (전치사: ~에도 불구하고)</span> <span class="ex">▶ Notwithstanding the advantages ~</span></div>
+    <div class="gi"><span class="name">prefer to V / 전치사+동명사</span> <span class="ex">▶ prefer to protect ~ / of obtaining ~</span> <span class="pt">★ through secrecy (비밀 유지를 통해)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">3</span><span class="etext">They may believe that the cost and delay of seeking a patent are too great or that secrecy better protects their investment and increases their profit.</span></div>
+   <div class="literal"><span class="sl">They may believe that the cost and delay of seeking a patent are too great / or that secrecy better protects their investment and increases their profit</span><span class="kr">그들은 특허 추구의 비용과 지연이 너무 크다고 믿을 수 있다 / 또는 비밀 유지가 투자를 더 잘 보호하고 이윤을 늘린다고.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">that 명사절 병렬 (that ~ or that ~)</span> <span class="ex">▶ believe that ~ are great or that ~ protects ~</span></div>
+    <div class="gi"><span class="name">복수 주어 / 비교급 부사</span> <span class="ex">▶ the cost and delay ~ are / better protects</span> <span class="pt">★ of seeking (전치사+동명사)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">4</span><span class="etext">They might also believe that the invention can best be utilized over a longer period of time than a patent would allow.</span></div>
+   <div class="literal"><span class="sl">They might also believe that the invention can best be utilized / over a longer period of time than a patent would allow</span><span class="kr">그들은 또한 그 발명이 가장 잘 활용될 수 있다고 믿을 수도 있다 / 특허가 허용하는 것보다 더 긴 기간에 걸쳐.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">조동사 수동 (can best be utilized)</span> <span class="ex">▶ can best be utilized (부사 best 삽입)</span></div>
+    <div class="gi"><span class="name">비교 than + 절</span> <span class="ex">▶ a longer period than a patent would allow</span> <span class="pt">★ over a period of time (기간에 걸쳐)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">5</span><span class="etext">Without any special legal protection for trade secrets, however, the secretive inventor risks that an employee or contractor will disclose the proprietary information.</span></div>
+   <div class="literal"><span class="sl">Without any special legal protection ~, however, / the secretive inventor risks that an employee or contractor will disclose the proprietary information</span><span class="kr">그러나 영업비밀에 대한 특별한 법적 보호가 전혀 없다면 / 비밀주의 발명가는 직원이나 계약자가 독점 정보를 누설할 위험을 감수한다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">Without ~ (조건: ~없다면)</span> <span class="ex">▶ Without any special legal protection ~</span></div>
+    <div class="gi"><span class="name">risk that 명사절</span> <span class="ex">▶ risks that ~ will disclose ~</span> <span class="pt">★ however (역접 삽입)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">6</span><span class="etext">Once the idea is released, it will be "free as the air" under the background norms of a free market economy.</span></div>
+   <div class="literal"><span class="sl">Once the idea is released, / it will be "free as the air" under the background norms of a free market economy</span><span class="kr">일단 그 아이디어가 공개되면 / 그것은 자유 시장 경제의 기저 규범 아래에서 '공기처럼 자유로운' 것이 될 것이다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">접속사 Once (일단 ~하면) / 수동</span> <span class="ex">▶ Once the idea is released</span></div>
+    <div class="gi"><span class="name">원급 비유 (as ~ as)</span> <span class="ex">▶ "free as the air" (공기처럼 자유로운 = 공공재)</span> <span class="pt">★ background norms (기저 규범)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">7</span><span class="etext">Such a predicament would lead any inventor seeking to rely upon secrecy to spend an inordinate amount of resources building high and impassable fences around their research facilities and greatly limiting the number of people with access to the proprietary information.</span></div>
+   <div class="literal"><span class="sl">Such a predicament would lead any inventor (seeking to rely upon secrecy) to spend an inordinate amount of resources / building high fences ~ and greatly limiting the number of people with access ~</span><span class="kr">그러한 곤경은 비밀에 의존하려는 어떤 발명가든 엄청난 자원을 쓰게 만들 것이다 / 높고 넘을 수 없는 울타리를 세우고 독점 정보 접근 인원을 크게 제한하는 데.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">lead A to V / 분사 수식</span> <span class="ex">▶ lead any inventor (seeking ~) to spend ~</span></div>
+    <div class="gi"><span class="name">spend + 자원 + 동명사 병렬</span> <span class="ex">▶ spend resources building ~ and (greatly) limiting ~</span> <span class="pt">★ with access to (~에 접근하는)</span></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p6-t3">
+  <div class="sec-h">핵심단어 · 표현</div>
+  <div class="vocab">
+   <div class="vrow"><span class="w">trade secret</span><span class="pos">phr.</span><span class="mean">영업비밀</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">aim to</span><span class="pos">phr.</span><span class="mean">~을 목표로 하다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">promote innovation</span><span class="pos">phr.</span><span class="mean">혁신을 촉진하다</span><span class="deriv">innovate(v.)</span></div>
+   <div class="vrow"><span class="w">accomplish</span><span class="pos">v.</span><span class="mean">달성하다, 이루다</span><span class="deriv">accomplishment(n.)</span></div>
+   <div class="vrow"><span class="w">objective</span><span class="pos">n.</span><span class="mean">목표, 목적</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">manner</span><span class="pos">n.</span><span class="mean">방식, 방법</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">patent</span><span class="pos">n.</span><span class="mean">특허</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">notwithstanding</span><span class="pos">prep.</span><span class="mean">~에도 불구하고</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">obtain</span><span class="pos">v.</span><span class="mean">얻다, 획득하다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">secrecy</span><span class="pos">n.</span><span class="mean">비밀 유지</span><span class="deriv">secret(n.)</span></div>
+   <div class="vrow"><span class="w">delay</span><span class="pos">n.</span><span class="mean">지연, 지체</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">investment</span><span class="pos">n.</span><span class="mean">투자</span><span class="deriv">invest(v.)</span></div>
+   <div class="vrow"><span class="w">profit</span><span class="pos">n.</span><span class="mean">이윤, 수익</span><span class="deriv">profitable(adj.)</span></div>
+   <div class="vrow"><span class="w">utilize</span><span class="pos">v.</span><span class="mean">활용하다, 이용하다</span><span class="deriv">utilization(n.)</span></div>
+   <div class="vrow"><span class="w">secretive</span><span class="pos">adj.</span><span class="mean">비밀주의의, 숨기는</span><span class="deriv">secret(n.)</span></div>
+   <div class="vrow"><span class="w">contractor</span><span class="pos">n.</span><span class="mean">계약자, 도급업자</span><span class="deriv">contract(n.)</span></div>
+   <div class="vrow"><span class="w">disclose</span><span class="pos">v.</span><span class="mean">누설하다, 공개하다</span><span class="deriv">disclosure(n.)</span></div>
+   <div class="vrow"><span class="w">proprietary information</span><span class="pos">phr.</span><span class="mean">독점 정보, 사유 정보</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">release</span><span class="pos">v.</span><span class="mean">공개하다, 풀어 놓다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">norm</span><span class="pos">n.</span><span class="mean">규범, 기준</span><span class="deriv">normal(adj.)</span></div>
+   <div class="vrow"><span class="w">predicament</span><span class="pos">n.</span><span class="mean">곤경, 궁지</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">rely upon</span><span class="pos">phr.</span><span class="mean">~에 의존하다</span><span class="deriv">reliance(n.)</span></div>
+   <div class="vrow"><span class="w">inordinate</span><span class="pos">adj.</span><span class="mean">과도한, 지나친</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">impassable</span><span class="pos">adj.</span><span class="mean">통과할 수 없는</span><span class="deriv">↔ passable</span></div>
+   <div class="vrow"><span class="w">access to</span><span class="pos">phr.</span><span class="mean">~에 대한 접근(권)</span><span class="deriv">—</span></div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p6-t4">
+  <div class="sec-h">전문해석</div>
+  <div class="trans">영업비밀법은 혁신을 촉진하는 것을 목표로 하지만, 특허 보호와는 매우 다른 방식으로 이 목표를 달성한다. 특허를 얻는 데 따르는 이점에도 불구하고, 많은 혁신가는 비밀 유지를 통해 자신의 혁신을 보호하기를 선호한다. 그들은 특허를 추구하는 데 드는 비용과 지연이 너무 크다고 믿거나, 비밀 유지가 자신의 투자를 더 잘 보호하고 이윤을 늘린다고 믿을 수 있다. 또한 그들은 그 발명이 특허가 허용하는 것보다 더 오랜 기간에 걸쳐 가장 잘 활용될 수 있다고 믿을 수도 있다. 그러나 영업비밀에 대한 특별한 법적 보호가 전혀 없다면, 비밀주의 발명가는 직원이나 계약자가 독점 정보를 누설할 위험을 감수하게 된다. 일단 그 아이디어가 공개되고 나면, 그것은 자유 시장 경제의 기저 규범 아래에서 '공기처럼 자유로운' 것이 되어 버린다. 그러한 곤경은 비밀 유지에 의존하려는 어떤 발명가든, 연구 시설 주위에 높고 넘을 수 없는 울타리를 세우고 독점 정보에 접근할 수 있는 사람의 수를 크게 제한하는 데 엄청난 양의 자원을 쓰게 만들 것이다.</div>
+ </div>
+
+ <div class="tab-panel" id="p6-t5">
+  <div class="sec-h">주제 · 요지 · 구조</div>
+  <div class="topic-card"><div class="lab">주제 (Topic)</div><div class="body">특허와 구별되는 영업비밀 보호 방식과, 법적 보호가 없을 때 발생하는 문제</div></div>
+  <div class="topic-card"><div class="lab">요지 (Main Idea)</div><div class="body">영업비밀법은 특허와는 다른 방식으로 혁신을 촉진한다. 많은 발명가는 비용·기간·이윤 때문에 비밀 유지를 선호하지만, 특별한 법적 보호가 없으면 정보 누설 위험과 과도한 보안 비용이라는 곤경에 처한다.</div></div>
+  <div class="flow">
+   <div class="step"><div class="s">도입</div><div class="t">영업비밀법 = 특허와 다른 방식의 혁신 촉진.</div></div>
+   <div class="step"><div class="s">이유</div><div class="t">발명가가 비밀을 선호 — 비용·지연, 투자 보호, 더 긴 활용 기간.</div></div>
+   <div class="step"><div class="s">문제</div><div class="t">법적 보호가 없으면 누설 위험, 공개되면 '공기처럼 자유로운' 공공재가 됨.</div></div>
+   <div class="step"><div class="s">결과</div><div class="t">발명가가 과도한 보안 자원(울타리·접근 제한)에 낭비하게 됨.</div></div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p6-t6">
+  <div class="sec-h">변형문제</div>
+  <div class="mcq" id="p6q1" data-done="0">
+   <div class="q"><span class="qt">유형 1 · 주제 추론</span>이 글의 주제로 가장 적절한 것은?</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p6q1',0)">① 특허 제도가 혁신을 저해하는 이유</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p6q1',0)">② 자유 시장 경제에서 정보 공유의 이점</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p6q1',1)">③ 특허와 다른 방식으로 혁신을 촉진하는 영업비밀 보호와 법적 보호 부재 시의 문제</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p6q1',0)">④ 연구 시설의 물리적 보안을 강화하는 방법</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p6q1',0)">⑤ 모든 발명가가 특허를 신청해야 하는 이유</button>
+   <div class="exp" id="p6q1-e"><b>정답 ③</b> — 영업비밀은 특허와 다른 방식으로 혁신을 촉진하지만, 법적 보호가 없으면 누설 위험과 과도한 보안 비용이 생긴다는 흐름이다.</div>
+   <button class="reset" onclick="resetQuiz('p6q1')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p6q2" data-done="0">
+   <div class="q"><span class="qt">유형 2 · 빈칸 추론</span>Once the idea is released, it will be "______" under the background norms of a free market economy.</div>
+   <button class="opt" data-c="1" onclick="pick(this,'p6q2',1)">① free as the air</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p6q2',0)">② locked away</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p6q2',0)">③ strictly protected</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p6q2',0)">④ worth a fortune</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p6q2',0)">⑤ hard to find</button>
+   <div class="exp" id="p6q2-e"><b>정답 ①</b> — 공개되면 누구나 자유롭게 쓸 수 있는 공공재처럼 된다는 비유로 '공기처럼 자유로운'이 적절하다.</div>
+   <button class="reset" onclick="resetQuiz('p6q2')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p6q3" data-done="0">
+   <div class="q"><span class="qt">유형 3 · 어법</span>밑줄 친 부분 중 어법상 틀린 것은?<br>Such a predicament would lead any inventor ①seeking to rely upon secrecy ②to spend resources ③building high fences and ④greatly ⑤limit access to the information.</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p6q3',0)">① seeking</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p6q3',0)">② to spend</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p6q3',0)">③ building</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p6q3',0)">④ greatly</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p6q3',1)">⑤ limit</button>
+   <div class="exp" id="p6q3-e"><b>정답 ⑤</b> — building과 병렬을 이루어야 하므로 limit이 아니라 limiting이 되어야 한다(spend resources building ~ and limiting ~).</div>
+   <button class="reset" onclick="resetQuiz('p6q3')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p6q4" data-done="0">
+   <div class="q"><span class="qt">유형 4 · 내용 불일치</span>이 글의 내용과 일치하지 <b>않는</b> 것은?</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p6q4',0)">① 영업비밀법은 특허와 다른 방식으로 혁신을 촉진한다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p6q4',0)">② 일부 발명가는 비용·지연 때문에 비밀 유지를 선호한다</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p6q4',1)">③ 특허는 영업비밀보다 항상 더 저렴하고 강력한 보호를 제공한다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p6q4',0)">④ 법적 보호가 없으면 직원·계약자의 정보 누설 위험이 있다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p6q4',0)">⑤ 비밀에 의존하는 발명가는 막대한 보안 자원을 쓰게 된다</button>
+   <div class="exp" id="p6q4-e"><b>정답 ③</b> — 본문은 특허의 비용·지연이 너무 크다고 보아 비밀 유지를 선호하는 경우를 설명한다.</div>
+   <button class="reset" onclick="resetQuiz('p6q4')">↺ 다시풀기</button>
+  </div>
+  <div class="essay">
+   <div class="q">[서술형 1] 빈칸 요약</div>
+   <div class="cond">조건: 본문에서 한 단어씩 찾아 빈칸을 완성하시오.<br>Many innovators rely on (1)__________ rather than patents, but without legal protection they risk that others will (2)__________ their proprietary information.</div>
+   <textarea placeholder="(1) ___________  (2) ___________"></textarea>
+   <button class="toggle" onclick="toggleAns('p6e1')">모범답안 보기</button>
+   <div class="model" id="p6e1"><span class="ml">모범답안:</span> (1) secrecy &nbsp; (2) disclose</div>
+  </div>
+  <div class="essay">
+   <div class="q">[서술형 2] 영작 서술</div>
+   <div class="cond">조건: 법적 보호가 없을 때 비밀에 의존하는 발명가가 자원을 어떻게 쓰게 되는지 본문 근거로 완전한 영어 문장으로 쓰시오.</div>
+   <textarea placeholder="Write your answer in English."></textarea>
+   <button class="toggle" onclick="toggleAns('p6e2')">모범답안 보기</button>
+   <div class="model" id="p6e2"><span class="ml">모범답안:</span> Such a predicament would lead any inventor relying upon secrecy to spend an inordinate amount of resources building high fences and limiting access to the proprietary information.</div>
+  </div>
+ </div>
+</div>
+
+<div class="passage" id="passage-7">
+ <div class="ptop">
+  <div class="tag">PASSAGE 12-16</div>
+  <h2>사물의 비선형적 생애 — 유지·수리와 '사후 생애'</h2>
+  <div class="tabs">
+   <button class="tab-btn active" onclick="showTab(7,1)">① 전문</button>
+   <button class="tab-btn" onclick="showTab(7,2)">② 문장분석</button>
+   <button class="tab-btn" onclick="showTab(7,3)">③ 핵심단어·표현</button>
+   <button class="tab-btn" onclick="showTab(7,4)">④ 전문해석</button>
+   <button class="tab-btn" onclick="showTab(7,5)">⑤ 주제·요지</button>
+   <button class="tab-btn" onclick="showTab(7,6)">⑥ 변형문제</button>
+  </div>
+ </div>
+
+ <div class="tab-panel show" id="p7-t1">
+  <div class="full-box"><p>
+  <span class="snum">1</span>By their very nature, the concepts of maintenance and repair are predominantly examined from a process-oriented perspective.
+  <span class="snum">2</span>The focus in related scholarly discourse often revolves around the lifespan or lifecycle of objects and technologies.
+  <span class="snum">3</span>In this context, maintenance and repair are considered practices that have the potential to prolong the existence of objects, ensuring their sustained utilization over an extended period.
+  <span class="snum">4</span>Krebs and Weber critically engage with anthropomorphic metaphors that imply a biography of things, appropriately highlighting that conventional understanding of the lifecycle of a technology, from its acquisition to its disposal from the household, provides an incomplete definition.
+  <span class="snum">5</span>In reality, objects do not conform to a linear lifecycle model; instead, they undergo breakdowns, await repairs, are stored away, or find themselves relegated to the basement, only to be rediscovered and repurposed later.
+  <span class="snum">6</span>Additionally, objects may enter recycling or second-hand cycles, leading to a dynamic afterlife marked by diverse applications.
+  <span class="snum">7</span>As such, the life of an object exhibits a far more complicated and adaptive path than a simplistic linear progression.
+  </p></div>
+ </div>
+
+ <div class="tab-panel" id="p7-t2">
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">1</span><span class="etext">By their very nature, the concepts of maintenance and repair are predominantly examined from a process-oriented perspective.</span></div>
+   <div class="literal"><span class="sl">By their very nature, / the concepts of maintenance and repair are predominantly examined from a process-oriented perspective</span><span class="kr">그 본질상 / 유지와 수리라는 개념은 주로 과정 지향적 관점에서 검토된다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">강조 형용사 very / 수동태</span> <span class="ex">▶ By their very nature / are examined</span></div>
+    <div class="gi"><span class="ex">▶ predominantly (주로) / from a ~ perspective (~ 관점에서)</span> <span class="pt">★ process-oriented (과정 지향적)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">2</span><span class="etext">The focus in related scholarly discourse often revolves around the lifespan or lifecycle of objects and technologies.</span></div>
+   <div class="literal"><span class="sl">The focus in related scholarly discourse often revolves around / the lifespan or lifecycle of objects and technologies</span><span class="kr">관련 학술 담론의 초점은 흔히 ~을 중심으로 돈다 / 사물과 기술의 수명 또는 생애 주기를.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">revolve around (~을 중심으로 돌다)</span> <span class="ex">▶ The focus ~ revolves around ~</span></div>
+    <div class="gi"><span class="name">주어–동사 수일치</span> <span class="ex">▶ The focus (단수) ~ revolves</span> <span class="pt">★ lifespan / lifecycle (수명/생애 주기)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">3</span><span class="etext">In this context, maintenance and repair are considered practices that have the potential to prolong the existence of objects, ensuring their sustained utilization over an extended period.</span></div>
+   <div class="literal"><span class="sl">maintenance and repair are considered practices that have the potential to prolong the existence of objects, / ensuring their sustained utilization over an extended period</span><span class="kr">유지와 수리는 사물의 존재를 연장할 잠재력을 지닌 실천으로 여겨진다 / 오랜 기간에 걸쳐 그 지속적 사용을 보장하면서.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">be considered + 보어 / 주격 관계대명사 that</span> <span class="ex">▶ are considered practices that have ~</span></div>
+    <div class="gi"><span class="name">the potential to V / 분사구문 ensuring</span> <span class="ex">▶ potential to prolong ~ , ensuring ~ (= and ensure)</span> <span class="pt">★ over an extended period (오랜 기간)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">4</span><span class="etext">Krebs and Weber critically engage with anthropomorphic metaphors that imply a biography of things, appropriately highlighting that conventional understanding of the lifecycle of a technology, from its acquisition to its disposal from the household, provides an incomplete definition.</span></div>
+   <div class="literal"><span class="sl">Krebs and Weber critically engage with anthropomorphic metaphors that imply a biography of things, / appropriately highlighting that conventional understanding ~ (from acquisition to disposal) provides an incomplete definition</span><span class="kr">크렙스와 베버는 사물의 일대기를 암시하는 의인화된 은유를 비판적으로 다룬다 / 취득에서 폐기까지의 생애 주기에 대한 통념적 이해가 불완전한 정의를 제공한다고 적절히 강조하면서.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">engage with / 주격 관계대명사 that</span> <span class="ex">▶ engage with metaphors that imply ~</span></div>
+    <div class="gi"><span class="name">분사구문 highlighting + that 명사절</span> <span class="ex">▶ highlighting that understanding ~ provides ~</span> <span class="pt">★ from A to B / 긴 주어 후 단수동사 provides</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">5</span><span class="etext">In reality, objects do not conform to a linear lifecycle model; instead, they undergo breakdowns, await repairs, are stored away, or find themselves relegated to the basement, only to be rediscovered and repurposed later.</span></div>
+   <div class="literal"><span class="sl">objects do not conform to a linear lifecycle model; / instead, they undergo breakdowns, await repairs, are stored away, or find themselves relegated to the basement, / only to be rediscovered and repurposed later</span><span class="kr">사물은 선형적 생애 주기 모델을 따르지 않는다 / 대신 고장을 겪고, 수리를 기다리고, 보관되거나, 지하실로 밀려나며 / 결국 나중에 재발견되고 새 용도로 쓰인다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">conform to / 동사 병렬</span> <span class="ex">▶ undergo ~, await ~, are stored ~, or find ~</span></div>
+    <div class="gi"><span class="name">find oneself + p.p. / only to V (결과)</span> <span class="ex">▶ find themselves relegated ~ , only to be rediscovered ~</span> <span class="pt">★ 비선형성을 나열로 강조</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">6</span><span class="etext">Additionally, objects may enter recycling or second-hand cycles, leading to a dynamic afterlife marked by diverse applications.</span></div>
+   <div class="literal"><span class="sl">Additionally, objects may enter recycling or second-hand cycles, / leading to a dynamic afterlife marked by diverse applications</span><span class="kr">게다가 사물은 재활용이나 중고 순환에 들어갈 수 있다 / 다양한 쓰임으로 특징지어지는 역동적인 사후 생애로 이어지면서.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">분사구문 leading to (= and lead to)</span> <span class="ex">▶ leading to a dynamic afterlife</span></div>
+    <div class="gi"><span class="name">과거분사 수식 marked by</span> <span class="ex">▶ afterlife marked by diverse applications</span> <span class="pt">★ Additionally (게다가)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">7</span><span class="etext">As such, the life of an object exhibits a far more complicated and adaptive path than a simplistic linear progression.</span></div>
+   <div class="literal"><span class="sl">As such, the life of an object exhibits a far more complicated and adaptive path / than a simplistic linear progression</span><span class="kr">따라서 사물의 생애는 훨씬 더 복잡하고 적응적인 경로를 보여 준다 / 단순한 선형적 진행보다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">far + 비교급 강조</span> <span class="ex">▶ a far more complicated and adaptive path</span></div>
+    <div class="gi"><span class="ex">▶ As such (따라서) / than (비교)</span> <span class="pt">★ exhibit (보여 주다)</span></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p7-t3">
+  <div class="sec-h">핵심단어 · 표현</div>
+  <div class="vocab">
+   <div class="vrow"><span class="w">by one's very nature</span><span class="pos">phr.</span><span class="mean">본질상</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">maintenance</span><span class="pos">n.</span><span class="mean">유지, 정비</span><span class="deriv">maintain(v.)</span></div>
+   <div class="vrow"><span class="w">repair</span><span class="pos">n./v.</span><span class="mean">수리(하다)</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">predominantly</span><span class="pos">adv.</span><span class="mean">주로, 대부분</span><span class="deriv">predominant(adj.)</span></div>
+   <div class="vrow"><span class="w">examine</span><span class="pos">v.</span><span class="mean">검토하다, 조사하다</span><span class="deriv">examination(n.)</span></div>
+   <div class="vrow"><span class="w">process-oriented</span><span class="pos">adj.</span><span class="mean">과정 지향적인</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">scholarly discourse</span><span class="pos">phr.</span><span class="mean">학술 담론</span><span class="deriv">scholar(n.)</span></div>
+   <div class="vrow"><span class="w">revolve around</span><span class="pos">phr.</span><span class="mean">~을 중심으로 돌다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">lifespan</span><span class="pos">n.</span><span class="mean">수명</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">prolong</span><span class="pos">v.</span><span class="mean">연장하다</span><span class="deriv">long(adj.)</span></div>
+   <div class="vrow"><span class="w">existence</span><span class="pos">n.</span><span class="mean">존재</span><span class="deriv">exist(v.)</span></div>
+   <div class="vrow"><span class="w">sustained</span><span class="pos">adj.</span><span class="mean">지속적인</span><span class="deriv">sustain(v.)</span></div>
+   <div class="vrow"><span class="w">engage with</span><span class="pos">phr.</span><span class="mean">~을 (비판적으로) 다루다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">anthropomorphic</span><span class="pos">adj.</span><span class="mean">의인화된</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">imply</span><span class="pos">v.</span><span class="mean">암시하다, 함축하다</span><span class="deriv">implication(n.)</span></div>
+   <div class="vrow"><span class="w">biography</span><span class="pos">n.</span><span class="mean">전기, 일대기</span><span class="deriv">biographical(adj.)</span></div>
+   <div class="vrow"><span class="w">conventional</span><span class="pos">adj.</span><span class="mean">통념적인, 관습적인</span><span class="deriv">convention(n.)</span></div>
+   <div class="vrow"><span class="w">acquisition</span><span class="pos">n.</span><span class="mean">취득, 획득</span><span class="deriv">acquire(v.)</span></div>
+   <div class="vrow"><span class="w">disposal</span><span class="pos">n.</span><span class="mean">폐기, 처분</span><span class="deriv">dispose(v.)</span></div>
+   <div class="vrow"><span class="w">conform to</span><span class="pos">phr.</span><span class="mean">~을 따르다, 순응하다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">linear</span><span class="pos">adj.</span><span class="mean">선형의, 직선적인</span><span class="deriv">↔ non-linear</span></div>
+   <div class="vrow"><span class="w">undergo</span><span class="pos">v.</span><span class="mean">(변화·고난을) 겪다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">breakdown</span><span class="pos">n.</span><span class="mean">고장, 붕괴</span><span class="deriv">break down(v.)</span></div>
+   <div class="vrow"><span class="w">relegate</span><span class="pos">v.</span><span class="mean">밀어내다, 격하시키다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">repurpose</span><span class="pos">v.</span><span class="mean">새로운 용도로 쓰다</span><span class="deriv">purpose(n.)</span></div>
+   <div class="vrow"><span class="w">afterlife</span><span class="pos">n.</span><span class="mean">사후의 삶, 그 후의 쓰임</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">exhibit</span><span class="pos">v.</span><span class="mean">보여 주다, 드러내다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">adaptive</span><span class="pos">adj.</span><span class="mean">적응적인</span><span class="deriv">adapt(v.)</span></div>
+   <div class="vrow"><span class="w">simplistic</span><span class="pos">adj.</span><span class="mean">지나치게 단순한</span><span class="deriv">simple(adj.)</span></div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p7-t4">
+  <div class="sec-h">전문해석</div>
+  <div class="trans">그 본질상, 유지와 수리라는 개념은 주로 과정 지향적 관점에서 검토된다. 관련 학술 담론에서의 초점은 흔히 사물과 기술의 수명 또는 생애 주기를 중심으로 돈다. 이런 맥락에서 유지와 수리는 사물의 존재를 연장할 잠재력을 지닌 실천으로 여겨지며, 오랜 기간에 걸쳐 그 지속적인 사용을 보장한다. 크렙스와 베버는 사물의 일대기를 암시하는 의인화된 은유를 비판적으로 다루면서, 취득에서 가정으로부터의 폐기에 이르는 기술의 생애 주기에 대한 통념적 이해가 불완전한 정의를 제공한다고 적절히 강조한다. 실제로 사물은 선형적인 생애 주기 모델을 따르지 않는다. 그 대신 그것들은 고장을 겪고, 수리를 기다리고, 보관되거나, 지하실로 밀려났다가, 결국 나중에 재발견되어 새로운 용도로 쓰이게 된다. 게다가 사물은 재활용이나 중고 순환에 들어갈 수 있으며, 이는 다양한 쓰임으로 특징지어지는 역동적인 사후 생애로 이어진다. 따라서 사물의 생애는 단순한 선형적 진행보다 훨씬 더 복잡하고 적응적인 경로를 보여 준다.</div>
+ </div>
+
+ <div class="tab-panel" id="p7-t5">
+  <div class="sec-h">주제 · 요지 · 구조</div>
+  <div class="topic-card"><div class="lab">주제 (Topic)</div><div class="body">선형적이지 않고 복잡·적응적인 사물의 생애에 대한 재개념화</div></div>
+  <div class="topic-card"><div class="lab">요지 (Main Idea)</div><div class="body">유지·수리는 흔히 사물의 수명을 연장하는 과정으로 다뤄지지만, 크렙스와 베버는 취득에서 폐기까지의 선형적 생애 주기 통념이 불완전하다고 본다. 실제 사물은 고장·수리·보관·재발견·재활용을 거치며 비선형적이고 역동적인 사후 생애를 보인다.</div></div>
+  <div class="flow">
+   <div class="step"><div class="s">통념</div><div class="t">유지·수리 = 과정 지향, 수명·생애 주기를 중심으로 논의.</div></div>
+   <div class="step"><div class="s">부연</div><div class="t">유지·수리는 사물의 존재를 연장하는 실천으로 간주됨.</div></div>
+   <div class="step"><div class="s">비판</div><div class="t">크렙스·베버: 취득~폐기의 선형 통념은 불완전한 정의.</div></div>
+   <div class="step"><div class="s">실제·결론</div><div class="t">고장·수리·보관·재발견·재활용 → 훨씬 복잡·적응적인 생애.</div></div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p7-t6">
+  <div class="sec-h">변형문제</div>
+  <div class="mcq" id="p7q1" data-done="0">
+   <div class="q"><span class="qt">유형 1 · 주제 추론</span>이 글의 주제로 가장 적절한 것은?</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p7q1',0)">① 재활용 산업이 지니는 경제적 가치</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p7q1',0)">② 유지·수리 기술자의 전문성을 높이는 방법</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p7q1',1)">③ 선형적이지 않고 복잡·적응적인 사물의 생애에 대한 재개념화</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p7q1',0)">④ 의인화 은유가 과학적 사고를 방해하는 이유</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p7q1',0)">⑤ 가정에서 물건을 오래 쓰기 위한 절약 방법</button>
+   <div class="exp" id="p7q1-e"><b>정답 ③</b> — 취득~폐기의 선형적 통념을 비판하고, 사물의 생애가 비선형적·역동적임을 강조한다.</div>
+   <button class="reset" onclick="resetQuiz('p7q1')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p7q2" data-done="0">
+   <div class="q"><span class="qt">유형 2 · 빈칸 추론</span>In reality, objects do not conform to a ______ lifecycle model; instead, they undergo breakdowns, await repairs, are stored away ...</div>
+   <button class="opt" data-c="1" onclick="pick(this,'p7q2',1)">① linear</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p7q2',0)">② cheap</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p7q2',0)">③ digital</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p7q2',0)">④ secret</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p7q2',0)">⑤ universal</button>
+   <div class="exp" id="p7q2-e"><b>정답 ①</b> — 뒤에 고장·수리·보관·재발견 등 비선형적 과정이 나열되므로 '선형적(linear)' 모델을 따르지 않는다는 흐름이다.</div>
+   <button class="reset" onclick="resetQuiz('p7q2')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p7q3" data-done="0">
+   <div class="q"><span class="qt">유형 3 · 어법</span>밑줄 친 부분 중 어법상 틀린 것은?<br>The focus in related scholarly discourse often ①revolve ②around the lifespan ③or lifecycle ④of objects ⑤and technologies.</div>
+   <button class="opt" data-c="1" onclick="pick(this,'p7q3',1)">① revolve</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p7q3',0)">② around</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p7q3',0)">③ or</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p7q3',0)">④ of</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p7q3',0)">⑤ and</button>
+   <div class="exp" id="p7q3-e"><b>정답 ①</b> — 주어가 The focus(단수)이므로 revolve가 아니라 revolves가 되어야 한다.</div>
+   <button class="reset" onclick="resetQuiz('p7q3')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p7q4" data-done="0">
+   <div class="q"><span class="qt">유형 4 · 내용 불일치</span>이 글의 내용과 일치하지 <b>않는</b> 것은?</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p7q4',0)">① 유지·수리는 주로 과정 지향적 관점에서 검토된다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p7q4',0)">② 유지·수리는 사물의 존재를 연장할 실천으로 간주된다</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p7q4',1)">③ 크렙스와 베버는 선형적 생애 주기 통념이 완전한 정의를 제공한다고 본다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p7q4',0)">④ 실제 사물은 고장·수리·보관·재발견 등을 거친다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p7q4',0)">⑤ 사물의 생애는 단순한 선형적 진행보다 훨씬 복잡하다</button>
+   <div class="exp" id="p7q4-e"><b>정답 ③</b> — 크렙스와 베버는 선형적 통념이 '불완전한(incomplete)' 정의를 제공한다고 강조했다.</div>
+   <button class="reset" onclick="resetQuiz('p7q4')">↺ 다시풀기</button>
+  </div>
+  <div class="essay">
+   <div class="q">[서술형 1] 빈칸 요약</div>
+   <div class="cond">조건: 본문에서 한 단어씩 찾아 빈칸을 완성하시오.<br>Krebs and Weber argue that the conventional (1)__________ lifecycle of objects is incomplete, since objects actually follow a complex, (2)__________ path.</div>
+   <textarea placeholder="(1) ___________  (2) ___________"></textarea>
+   <button class="toggle" onclick="toggleAns('p7e1')">모범답안 보기</button>
+   <div class="model" id="p7e1"><span class="ml">모범답안:</span> (1) linear &nbsp; (2) adaptive</div>
+  </div>
+  <div class="essay">
+   <div class="q">[서술형 2] 영작 서술</div>
+   <div class="cond">조건: 실제 사물이 선형적 생애 주기를 따르지 않고 어떤 과정을 거치는지 본문 근거로 완전한 영어 문장으로 쓰시오.</div>
+   <textarea placeholder="Write your answer in English."></textarea>
+   <button class="toggle" onclick="toggleAns('p7e2')">모범답안 보기</button>
+   <div class="model" id="p7e2"><span class="ml">모범답안:</span> In reality, objects do not conform to a linear lifecycle model; instead, they undergo breakdowns, await repairs, are stored away, or are relegated to the basement, only to be rediscovered and repurposed later.</div>
+  </div>
+ </div>
+</div>
+
+<div class="passage" id="passage-8">
+ <div class="ptop">
+  <div class="tag">PASSAGE 12-17</div>
+  <h2>기억의 왜곡과 뉴스 — 의제 설정·점화·프레이밍의 진짜 주체</h2>
+  <div class="tabs">
+   <button class="tab-btn active" onclick="showTab(8,1)">① 전문</button>
+   <button class="tab-btn" onclick="showTab(8,2)">② 문장분석</button>
+   <button class="tab-btn" onclick="showTab(8,3)">③ 핵심단어·표현</button>
+   <button class="tab-btn" onclick="showTab(8,4)">④ 전문해석</button>
+   <button class="tab-btn" onclick="showTab(8,5)">⑤ 주제·요지</button>
+   <button class="tab-btn" onclick="showTab(8,6)">⑥ 변형문제</button>
+  </div>
+ </div>
+
+ <div class="tab-panel show" id="p8-t1">
+  <div class="full-box"><p>
+  <span class="snum">1</span>Memory often plays tricks.
+  <span class="snum">2</span>According to Mlodinow, we give "unwarranted importance to memories that are the most vivid and hence most available for retrieval—our memory makes it easy to remember the events that are unusual and striking not the many events that are normal and dull."
+  <span class="snum">3</span>The self-serving bias works because, as Trivers observes, "There are also many processes of memory that can be biased to produce welcome results. Memories are continually distorting in self-serving ways."
+  <span class="snum">4</span>A recent study argues that several forms of cognitive bias cause distortions in storing and retrieving memories.
+  <span class="snum">5</span>This, in turn, has a bearing on theories of agenda setting, priming, and framing, which argue that how people respond to the news is strongly influenced by what is most easily and readily accessible from their memories.
+  <span class="snum">6</span>But what if memories about news stories are faulty and distort, forget, or invent what was actually reported?
+  <span class="snum">7</span>In such cases, it may be the manipulation of memories in individual minds that primes, frames, and sets the agenda, not the original news stories.
+  </p></div>
+ </div>
+
+ <div class="tab-panel" id="p8-t2">
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">1</span><span class="etext">Memory often plays tricks.</span></div>
+   <div class="literal"><span class="sl">Memory often plays tricks</span><span class="kr">기억은 흔히 속임수를 부린다(우리를 속인다).</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">play tricks (속임수를 쓰다)</span> <span class="ex">▶ Memory plays tricks (글의 주제 제시)</span></div>
+    <div class="gi"><span class="ex">▶ often (빈도부사)</span> <span class="pt">★ 짧은 단언으로 화제 도입</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">2</span><span class="etext">According to Mlodinow, we give "unwarranted importance to memories that are the most vivid and hence most available for retrieval—our memory makes it easy to remember the events that are unusual and striking not the many events that are normal and dull."</span></div>
+   <div class="literal"><span class="sl">According to Mlodinow, we give unwarranted importance to memories that are the most vivid and hence most available for retrieval / our memory makes it easy to remember the events that are unusual and striking, not the events that are normal and dull</span><span class="kr">믈로디노프에 따르면, 우리는 가장 생생하고 따라서 인출하기 가장 쉬운 기억에 부당한 중요성을 부여한다 / 우리의 기억은 비정상적이고 인상적인 사건을 기억하기 쉽게 만들지, 정상적이고 따분한 사건은 그렇지 않다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">According to / 주격 관계대명사 that</span> <span class="ex">▶ memories that are the most vivid</span></div>
+    <div class="gi"><span class="name">make + it(가목적어) + 형용사 + to V</span> <span class="ex">▶ makes it easy to remember ~</span> <span class="pt">★ hence (따라서)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">3</span><span class="etext">The self-serving bias works because, as Trivers observes, "There are also many processes of memory that can be biased to produce welcome results. Memories are continually distorting in self-serving ways."</span></div>
+   <div class="literal"><span class="sl">The self-serving bias works because, as Trivers observes, there are also many processes of memory that can be biased to produce welcome results / Memories are continually distorting in self-serving ways</span><span class="kr">자기위주 편향이 작동하는 까닭은, 트리버스가 말하듯, 환영할 결과를 내도록 편향될 수 있는 기억의 과정 또한 많기 때문이다 / 기억은 자기위주의 방식으로 끊임없이 왜곡되고 있다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">이유절 because / 유사관계 as (삽입)</span> <span class="ex">▶ works because, as Trivers observes, ~</span></div>
+    <div class="gi"><span class="name">주격 관계대명사 that + be biased to V</span> <span class="ex">▶ processes that can be biased to produce ~</span> <span class="pt">★ 인용 안에 두 문장(한 묶음으로 분석)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">4</span><span class="etext">A recent study argues that several forms of cognitive bias cause distortions in storing and retrieving memories.</span></div>
+   <div class="literal"><span class="sl">A recent study argues that several forms of cognitive bias cause distortions / in storing and retrieving memories</span><span class="kr">최근 한 연구는 여러 형태의 인지 편향이 왜곡을 일으킨다고 주장한다 / 기억을 저장하고 인출하는 데 있어.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">argue that 명사절</span> <span class="ex">▶ argues that ~ cause distortions</span></div>
+    <div class="gi"><span class="name">전치사 in + 동명사 병렬</span> <span class="ex">▶ in storing and retrieving memories</span> <span class="pt">★ several forms of (여러 형태의)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">5</span><span class="etext">This, in turn, has a bearing on theories of agenda setting, priming, and framing, which argue that how people respond to the news is strongly influenced by what is most easily and readily accessible from their memories.</span></div>
+   <div class="literal"><span class="sl">This, in turn, has a bearing on theories of agenda setting, priming, and framing, / which argue that how people respond to the news is strongly influenced by what is most easily accessible from their memories</span><span class="kr">이는 결과적으로 의제 설정·점화·프레이밍 이론과 관련이 있다 / 이 이론들은 사람들이 뉴스에 반응하는 방식이 기억에서 가장 쉽게 접근되는 것에 강하게 영향받는다고 주장한다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">have a bearing on / 계속적 관계대명사 which</span> <span class="ex">▶ theories ~, which argue that ~</span></div>
+    <div class="gi"><span class="name">의문사절 주어(단수) / 관계대명사 what</span> <span class="ex">▶ how people respond ~ is influenced by what ~</span> <span class="pt">★ in turn (결과적으로)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">6</span><span class="etext">But what if memories about news stories are faulty and distort, forget, or invent what was actually reported?</span></div>
+   <div class="literal"><span class="sl">But what if memories about news stories are faulty / and distort, forget, or invent what was actually reported?</span><span class="kr">그러나 만약 뉴스 기사에 대한 기억이 잘못되어 / 실제로 보도된 것을 왜곡하거나 잊거나 지어낸다면 어떻게 되는가?</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">What if ~? (~라면 어떻게 될까)</span> <span class="ex">▶ what if memories ~ are faulty ~?</span></div>
+    <div class="gi"><span class="name">동사 병렬 / 관계대명사 what</span> <span class="ex">▶ distort, forget, or invent what was reported</span> <span class="pt">★ faulty (잘못된)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">7</span><span class="etext">In such cases, it may be the manipulation of memories in individual minds that primes, frames, and sets the agenda, not the original news stories.</span></div>
+   <div class="literal"><span class="sl">In such cases, it may be the manipulation of memories in individual minds / that primes, frames, and sets the agenda, not the original news stories</span><span class="kr">그런 경우에는, 의제를 점화하고 틀 짓고 설정하는 것은 개인의 마음속 기억의 조작일 수 있다 / 원래의 뉴스 기사가 아니라.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">It ~ that 강조구문</span> <span class="ex">▶ it may be the manipulation ~ that primes ~ (~인 것은 바로 …)</span></div>
+    <div class="gi"><span class="name">동사 병렬 / not A (대조)</span> <span class="ex">▶ primes, frames, and sets ~, not the original news</span> <span class="pt">★ manipulation (조작)</span></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p8-t3">
+  <div class="sec-h">핵심단어 · 표현</div>
+  <div class="vocab">
+   <div class="vrow"><span class="w">play tricks</span><span class="pos">phr.</span><span class="mean">속임수를 부리다, 장난치다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">unwarranted</span><span class="pos">adj.</span><span class="mean">부당한, 근거 없는</span><span class="deriv">warrant(v.)</span></div>
+   <div class="vrow"><span class="w">vivid</span><span class="pos">adj.</span><span class="mean">생생한</span><span class="deriv">vividly(adv.)</span></div>
+   <div class="vrow"><span class="w">hence</span><span class="pos">adv.</span><span class="mean">따라서, 그러므로</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">retrieval</span><span class="pos">n.</span><span class="mean">인출, 회수</span><span class="deriv">retrieve(v.)</span></div>
+   <div class="vrow"><span class="w">striking</span><span class="pos">adj.</span><span class="mean">인상적인, 두드러진</span><span class="deriv">strike(v.)</span></div>
+   <div class="vrow"><span class="w">dull</span><span class="pos">adj.</span><span class="mean">따분한, 둔한</span><span class="deriv">↔ striking</span></div>
+   <div class="vrow"><span class="w">self-serving bias</span><span class="pos">phr.</span><span class="mean">자기위주 편향</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">be biased to</span><span class="pos">phr.</span><span class="mean">~하도록 편향되다</span><span class="deriv">bias(n.)</span></div>
+   <div class="vrow"><span class="w">welcome</span><span class="pos">adj.</span><span class="mean">환영받는, 반가운</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">distort</span><span class="pos">v.</span><span class="mean">왜곡하다</span><span class="deriv">distortion(n.)</span></div>
+   <div class="vrow"><span class="w">continually</span><span class="pos">adv.</span><span class="mean">끊임없이</span><span class="deriv">continual(adj.)</span></div>
+   <div class="vrow"><span class="w">cognitive bias</span><span class="pos">phr.</span><span class="mean">인지 편향</span><span class="deriv">cognition(n.)</span></div>
+   <div class="vrow"><span class="w">store</span><span class="pos">v.</span><span class="mean">저장하다</span><span class="deriv">storage(n.)</span></div>
+   <div class="vrow"><span class="w">retrieve</span><span class="pos">v.</span><span class="mean">인출하다, 되찾다</span><span class="deriv">retrieval(n.)</span></div>
+   <div class="vrow"><span class="w">in turn</span><span class="pos">phr.</span><span class="mean">결과적으로, 차례로</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">have a bearing on</span><span class="pos">phr.</span><span class="mean">~와 관련이 있다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">agenda setting</span><span class="pos">phr.</span><span class="mean">의제 설정</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">priming</span><span class="pos">n.</span><span class="mean">점화 (효과)</span><span class="deriv">prime(v.)</span></div>
+   <div class="vrow"><span class="w">framing</span><span class="pos">n.</span><span class="mean">프레이밍, 틀짓기</span><span class="deriv">frame(v.)</span></div>
+   <div class="vrow"><span class="w">accessible</span><span class="pos">adj.</span><span class="mean">접근 가능한</span><span class="deriv">access(n.)</span></div>
+   <div class="vrow"><span class="w">readily</span><span class="pos">adv.</span><span class="mean">손쉽게, 곧바로</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">faulty</span><span class="pos">adj.</span><span class="mean">잘못된, 결함 있는</span><span class="deriv">fault(n.)</span></div>
+   <div class="vrow"><span class="w">invent</span><span class="pos">v.</span><span class="mean">지어내다, 날조하다</span><span class="deriv">invention(n.)</span></div>
+   <div class="vrow"><span class="w">manipulation</span><span class="pos">n.</span><span class="mean">조작</span><span class="deriv">manipulate(v.)</span></div>
+   <div class="vrow"><span class="w">prime</span><span class="pos">v.</span><span class="mean">점화하다, 준비시키다</span><span class="deriv">—</span></div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p8-t4">
+  <div class="sec-h">전문해석</div>
+  <div class="trans">기억은 흔히 우리를 속인다. 믈로디노프에 따르면, 우리는 가장 생생하고 따라서 인출하기 가장 쉬운 기억에 부당한 중요성을 부여한다 ― 우리의 기억은 비정상적이고 인상적인 사건은 기억하기 쉽게 만들지만, 정상적이고 따분한 많은 사건은 그렇게 만들지 않는다. 자기위주 편향이 작동하는 까닭은, 트리버스가 말하듯, 환영할 만한 결과를 만들어 내도록 편향될 수 있는 기억의 과정 또한 많기 때문이다. 기억은 자기위주의 방식으로 끊임없이 왜곡되고 있다. 최근 한 연구는 여러 형태의 인지 편향이 기억을 저장하고 인출하는 과정에서 왜곡을 일으킨다고 주장한다. 이는 결과적으로 의제 설정, 점화, 프레이밍 이론과 관련이 있는데, 이 이론들은 사람들이 뉴스에 어떻게 반응하는지가 그들의 기억에서 가장 쉽고 빠르게 접근할 수 있는 것에 의해 강하게 영향을 받는다고 주장한다. 그러나 만약 뉴스 기사에 대한 기억이 잘못되어 실제로 보도된 내용을 왜곡하거나 잊거나 지어낸다면 어떻게 되는가? 그런 경우에는, 의제를 점화하고 틀 짓고 설정하는 것이 원래의 뉴스 기사가 아니라 개인의 마음속 기억의 조작일 수 있다.</div>
+ </div>
+
+ <div class="tab-panel" id="p8-t5">
+  <div class="sec-h">주제 · 요지 · 구조</div>
+  <div class="topic-card"><div class="lab">주제 (Topic)</div><div class="body">자기위주로 왜곡되는 기억이 의제 설정·점화·프레이밍의 실제 주체일 수 있다</div></div>
+  <div class="topic-card"><div class="lab">요지 (Main Idea)</div><div class="body">기억은 생생한 것에 치우치고 자기위주로 왜곡된다. 뉴스 반응이 기억 접근성에 좌우된다는 이론을 고려하면, 뉴스 기억이 부정확할 경우 실제로 의제를 설정·점화·프레이밍하는 것은 원래의 뉴스가 아니라 개인의 왜곡된 기억일 수 있다.</div></div>
+  <div class="flow">
+   <div class="step"><div class="s">도입</div><div class="t">기억은 흔히 우리를 속인다.</div></div>
+   <div class="step"><div class="s">근거</div><div class="t">믈로디노프(생생한 기억 편중)·트리버스(자기위주 왜곡).</div></div>
+   <div class="step"><div class="s">연결</div><div class="t">인지 편향 → 의제 설정·점화·프레이밍 이론과 연관.</div></div>
+   <div class="step"><div class="s">반전·결론</div><div class="t">뉴스 기억이 부정확하다면, 의제의 진짜 주체는 왜곡된 기억.</div></div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p8-t6">
+  <div class="sec-h">변형문제</div>
+  <div class="mcq" id="p8q1" data-done="0">
+   <div class="q"><span class="qt">유형 1 · 주제 추론</span>이 글의 주제로 가장 적절한 것은?</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p8q1',0)">① 생생한 기억을 오래 보존하는 방법</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p8q1',0)">② 뉴스 매체가 의제를 설정하는 일반적 과정</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p8q1',1)">③ 자기위주로 왜곡되는 기억이 의제 설정·점화·프레이밍의 실제 주체일 수 있다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p8q1',0)">④ 인지 편향을 줄이기 위한 훈련법</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p8q1',0)">⑤ 객관적 보도를 위한 언론의 사회적 책임</button>
+   <div class="exp" id="p8q1-e"><b>정답 ③</b> — 왜곡된 기억이 뉴스가 아니라 의제를 설정·점화·프레이밍하는 진짜 주체일 수 있다는 것이 핵심이다.</div>
+   <button class="reset" onclick="resetQuiz('p8q1')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p8q2" data-done="0">
+   <div class="q"><span class="qt">유형 2 · 빈칸 추론</span>In such cases, it may be the ______ of memories in individual minds that primes, frames, and sets the agenda, not the original news stories.</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p8q2',0)">① accuracy</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p8q2',1)">② manipulation</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p8q2',0)">③ deletion</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p8q2',0)">④ sharing</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p8q2',0)">⑤ storage</button>
+   <div class="exp" id="p8q2-e"><b>정답 ②</b> — 왜곡·날조되는 기억이 의제를 설정한다는 맥락이므로 기억의 '조작(manipulation)'이 적절하다.</div>
+   <button class="reset" onclick="resetQuiz('p8q2')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p8q3" data-done="0">
+   <div class="q"><span class="qt">유형 3 · 어법</span>밑줄 친 부분 중 어법상 틀린 것은?<br>This ①has a bearing on theories of framing, ②which argue that ③how people respond to the news ④are strongly influenced by ⑤what is accessible from their memories.</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p8q3',0)">① has</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p8q3',0)">② which</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p8q3',0)">③ how</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p8q3',1)">④ are</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p8q3',0)">⑤ what</button>
+   <div class="exp" id="p8q3-e"><b>정답 ④</b> — 주어가 의문사절(how people respond ~)로 단수 취급되므로 are가 아니라 is가 되어야 한다.</div>
+   <button class="reset" onclick="resetQuiz('p8q3')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p8q4" data-done="0">
+   <div class="q"><span class="qt">유형 4 · 내용 불일치</span>이 글의 내용과 일치하지 <b>않는</b> 것은?</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p8q4',0)">① 우리는 생생하고 인출하기 쉬운 기억에 부당한 중요성을 부여한다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p8q4',0)">② 기억은 자기위주의 방식으로 끊임없이 왜곡될 수 있다</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p8q4',1)">③ 뉴스에 대한 기억은 항상 정확하여 보도 내용을 그대로 보존한다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p8q4',0)">④ 인지 편향은 기억의 저장·인출에 왜곡을 일으킨다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p8q4',0)">⑤ 왜곡된 기억이 의제 설정의 실제 주체일 수 있다</button>
+   <div class="exp" id="p8q4-e"><b>정답 ③</b> — 글은 뉴스 기억이 잘못되어 보도 내용을 왜곡·망각·날조할 수 있다고 가정한다.</div>
+   <button class="reset" onclick="resetQuiz('p8q4')">↺ 다시풀기</button>
+  </div>
+  <div class="essay">
+   <div class="q">[서술형 1] 빈칸 요약</div>
+   <div class="cond">조건: 본문에서 한 단어씩 찾아 빈칸을 완성하시오.<br>Because memories are continually (1)__________ in self-serving ways, the real force behind agenda setting may be the (2)__________ of memories rather than the original news.</div>
+   <textarea placeholder="(1) ___________  (2) ___________"></textarea>
+   <button class="toggle" onclick="toggleAns('p8e1')">모범답안 보기</button>
+   <div class="model" id="p8e1"><span class="ml">모범답안:</span> (1) distorting &nbsp; (2) manipulation</div>
+  </div>
+  <div class="essay">
+   <div class="q">[서술형 2] 영작 서술</div>
+   <div class="cond">조건: 뉴스 기억이 부정확할 경우 의제를 실제로 설정·점화·프레이밍하는 것이 무엇인지 본문 근거로 완전한 영어 문장으로 쓰시오.</div>
+   <textarea placeholder="Write your answer in English."></textarea>
+   <button class="toggle" onclick="toggleAns('p8e2')">모범답안 보기</button>
+   <div class="model" id="p8e2"><span class="ml">모범답안:</span> In such cases, it may be the manipulation of memories in individual minds that primes, frames, and sets the agenda, not the original news stories.</div>
+  </div>
+ </div>
+</div>
+
+<div class="passage" id="passage-9">
+ <div class="ptop">
+  <div class="tag">PASSAGE 12-18</div>
+  <h2>소뇌와 공 잡기 — 미분방정식 대신 단순화 전략</h2>
+  <div class="tabs">
+   <button class="tab-btn active" onclick="showTab(9,1)">① 전문</button>
+   <button class="tab-btn" onclick="showTab(9,2)">② 문장분석</button>
+   <button class="tab-btn" onclick="showTab(9,3)">③ 핵심단어·표현</button>
+   <button class="tab-btn" onclick="showTab(9,4)">④ 전문해석</button>
+   <button class="tab-btn" onclick="showTab(9,5)">⑤ 주제·요지</button>
+   <button class="tab-btn" onclick="showTab(9,6)">⑥ 변형문제</button>
+  </div>
+ </div>
+
+ <div class="tab-panel show" id="p9-t1">
+  <div class="full-box"><p>
+  <span class="snum">1</span>One way to catch a fly ball is to solve all the differential equations governing the ball's trajectory as well as your own movements and at the same time reposition your body based on those solutions.
+  <span class="snum">2</span>Unfortunately, you don't have a differential equation-solving device in your brain, so instead you solve a simpler problem: how to place the glove most effectively between the ball and your body.
+  <span class="snum">3</span>The cerebellum assumes that your hand and the ball should appear in similar relative positions for each catch.
+  <span class="snum">4</span>So, if the ball is dropping too fast and your hand appears to be going too slowly, it will direct your hand to move more quickly to match the familiar relative position.
+  <span class="snum">5</span>These simple actions by the cerebellum to map sensory inputs onto muscle movements enable us to catch the ball without solving any differential equations.
+  <span class="snum">6</span>We are also able to use the cerebellum to anticipate what our actions would be even if we don't actually take them.
+  <span class="snum">7</span>Your cerebellum might tell you that you could catch the ball but you're likely to crash into another player, so maybe you should not take this action.
+  </p></div>
+ </div>
+
+ <div class="tab-panel" id="p9-t2">
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">1</span><span class="etext">One way to catch a fly ball is to solve all the differential equations governing the ball's trajectory as well as your own movements and at the same time reposition your body based on those solutions.</span></div>
+   <div class="literal"><span class="sl">One way to catch a fly ball is to solve all the differential equations governing the ball's trajectory as well as your own movements / and at the same time reposition your body based on those solutions</span><span class="kr">플라이볼을 잡는 한 방법은 공의 궤적과 자신의 움직임을 지배하는 모든 미분방정식을 푸는 것이다 / 그리고 동시에 그 해법에 근거해 몸의 위치를 재조정하는 것이다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">One way to V is to V (주어–보어)</span> <span class="ex">▶ One way ~ is to solve ~ and (to) reposition ~</span></div>
+    <div class="gi"><span class="name">현재분사 수식 / A as well as B</span> <span class="ex">▶ equations governing ~ / trajectory as well as movements</span> <span class="pt">★ based on (~에 근거하여)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">2</span><span class="etext">Unfortunately, you don't have a differential equation-solving device in your brain, so instead you solve a simpler problem: how to place the glove most effectively between the ball and your body.</span></div>
+   <div class="literal"><span class="sl">Unfortunately, you don't have a differential equation-solving device in your brain, / so instead you solve a simpler problem: how to place the glove most effectively between the ball and your body</span><span class="kr">안타깝게도 뇌에는 미분방정식을 푸는 장치가 없다 / 그래서 대신 더 간단한 문제를 푼다: 공과 몸 사이에 글러브를 가장 효과적으로 두는 방법.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">결과 접속사 so</span> <span class="ex">▶ ~ no device ~, so instead you solve ~</span></div>
+    <div class="gi"><span class="name">의문사 + to부정사 (콜론 부연)</span> <span class="ex">▶ how to place the glove most effectively</span> <span class="pt">★ 최상급 부사 most effectively</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">3</span><span class="etext">The cerebellum assumes that your hand and the ball should appear in similar relative positions for each catch.</span></div>
+   <div class="literal"><span class="sl">The cerebellum assumes that your hand and the ball should appear in similar relative positions / for each catch</span><span class="kr">소뇌는 손과 공이 비슷한 상대적 위치에 나타나야 한다고 가정한다 / 잡을 때마다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">assume that 명사절</span> <span class="ex">▶ assumes that ~ should appear ~</span></div>
+    <div class="gi"><span class="ex">▶ relative position (상대적 위치) / for each catch (잡을 때마다)</span> <span class="pt">★ 소뇌의 핵심 가정</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">4</span><span class="etext">So, if the ball is dropping too fast and your hand appears to be going too slowly, it will direct your hand to move more quickly to match the familiar relative position.</span></div>
+   <div class="literal"><span class="sl">So, if the ball is dropping too fast and your hand appears to be going too slowly, / it will direct your hand to move more quickly to match the familiar relative position</span><span class="kr">그래서 공이 너무 빨리 떨어지고 손이 너무 느리게 가는 듯 보이면 / 소뇌는 익숙한 상대적 위치에 맞추도록 손을 더 빨리 움직이게 한다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">조건 if / appear to V</span> <span class="ex">▶ if the ball is dropping ~ / hand appears to be going ~</span></div>
+    <div class="gi"><span class="name">direct A to V / to부정사(목적)</span> <span class="ex">▶ direct your hand to move ~ to match ~</span> <span class="pt">★ 비교급 more quickly</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">5</span><span class="etext">These simple actions by the cerebellum to map sensory inputs onto muscle movements enable us to catch the ball without solving any differential equations.</span></div>
+   <div class="literal"><span class="sl">These simple actions by the cerebellum to map sensory inputs onto muscle movements / enable us to catch the ball without solving any differential equations</span><span class="kr">감각 입력을 근육 움직임에 대응시키는 소뇌의 이 단순한 작용은 / 우리가 어떤 미분방정식도 풀지 않고 공을 잡게 해 준다.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">형용사적 to부정사 / map A onto B</span> <span class="ex">▶ actions to map sensory inputs onto muscle movements</span></div>
+    <div class="gi"><span class="name">enable A to V / without + 동명사</span> <span class="ex">▶ enable us to catch ~ without solving ~</span> <span class="pt">★ 긴 주어(actions) → 동사 enable</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">6</span><span class="etext">We are also able to use the cerebellum to anticipate what our actions would be even if we don't actually take them.</span></div>
+   <div class="literal"><span class="sl">We are also able to use the cerebellum to anticipate what our actions would be / even if we don't actually take them</span><span class="kr">우리는 또한 소뇌를 사용해 우리의 행동이 어떠할지를 예상할 수 있다 / 실제로 그 행동을 취하지 않더라도.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">be able to V / to부정사(목적)</span> <span class="ex">▶ are able to use ~ to anticipate ~</span></div>
+    <div class="gi"><span class="name">의문사절 / even if 양보</span> <span class="ex">▶ what our actions would be / even if we don't take them</span> <span class="pt">★ anticipate (예상하다)</span></div>
+   </div>
+  </div>
+  <div class="sent">
+   <div class="eng-box"><span class="ebadge">7</span><span class="etext">Your cerebellum might tell you that you could catch the ball but you're likely to crash into another player, so maybe you should not take this action.</span></div>
+   <div class="literal"><span class="sl">Your cerebellum might tell you that you could catch the ball but you're likely to crash into another player, / so maybe you should not take this action</span><span class="kr">소뇌는 당신이 공을 잡을 수는 있지만 다른 선수와 부딪힐 가능성이 높다고 말해 줄 수 있다 / 그러니 아마 이 행동을 취하지 않는 편이 낫다고.</span></div>
+   <div class="gram">
+    <div class="gi"><span class="name">tell + 목적어 + that절</span> <span class="ex">▶ tell you that you could ~ but ~</span></div>
+    <div class="gi"><span class="name">be likely to V / 결과 so</span> <span class="ex">▶ likely to crash into ~ , so ~ should not take ~</span> <span class="pt">★ crash into (~와 충돌하다)</span></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p9-t3">
+  <div class="sec-h">핵심단어 · 표현</div>
+  <div class="vocab">
+   <div class="vrow"><span class="w">fly ball</span><span class="pos">phr.</span><span class="mean">(야구) 뜬공, 플라이볼</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">differential equation</span><span class="pos">phr.</span><span class="mean">미분방정식</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">govern</span><span class="pos">v.</span><span class="mean">지배하다, 좌우하다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">trajectory</span><span class="pos">n.</span><span class="mean">궤적, 진로</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">A as well as B</span><span class="pos">phr.</span><span class="mean">B뿐 아니라 A도</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">reposition</span><span class="pos">v.</span><span class="mean">위치를 재조정하다</span><span class="deriv">position(n.)</span></div>
+   <div class="vrow"><span class="w">based on</span><span class="pos">phr.</span><span class="mean">~에 근거하여</span><span class="deriv">base(v.)</span></div>
+   <div class="vrow"><span class="w">device</span><span class="pos">n.</span><span class="mean">장치, 기기</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">effectively</span><span class="pos">adv.</span><span class="mean">효과적으로</span><span class="deriv">effective(adj.)</span></div>
+   <div class="vrow"><span class="w">cerebellum</span><span class="pos">n.</span><span class="mean">소뇌</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">assume</span><span class="pos">v.</span><span class="mean">가정하다, 추정하다</span><span class="deriv">assumption(n.)</span></div>
+   <div class="vrow"><span class="w">relative position</span><span class="pos">phr.</span><span class="mean">상대적 위치</span><span class="deriv">relative(adj.)</span></div>
+   <div class="vrow"><span class="w">appear to</span><span class="pos">phr.</span><span class="mean">~인 것처럼 보이다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">direct A to V</span><span class="pos">phr.</span><span class="mean">A가 ~하도록 지시하다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">match</span><span class="pos">v.</span><span class="mean">맞추다, 일치시키다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">familiar</span><span class="pos">adj.</span><span class="mean">익숙한, 친숙한</span><span class="deriv">familiarity(n.)</span></div>
+   <div class="vrow"><span class="w">map A onto B</span><span class="pos">phr.</span><span class="mean">A를 B에 대응시키다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">sensory input</span><span class="pos">phr.</span><span class="mean">감각 입력</span><span class="deriv">sense(n.)</span></div>
+   <div class="vrow"><span class="w">muscle movement</span><span class="pos">phr.</span><span class="mean">근육 움직임</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">enable A to V</span><span class="pos">phr.</span><span class="mean">A가 ~할 수 있게 하다</span><span class="deriv">—</span></div>
+   <div class="vrow"><span class="w">anticipate</span><span class="pos">v.</span><span class="mean">예상하다, 내다보다</span><span class="deriv">anticipation(n.)</span></div>
+   <div class="vrow"><span class="w">be likely to</span><span class="pos">phr.</span><span class="mean">~할 가능성이 높다</span><span class="deriv">likely(adj.)</span></div>
+   <div class="vrow"><span class="w">crash into</span><span class="pos">phr.</span><span class="mean">~와 충돌하다</span><span class="deriv">crash(n.)</span></div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p9-t4">
+  <div class="sec-h">전문해석</div>
+  <div class="trans">플라이볼을 잡는 한 가지 방법은 공의 궤적과 자신의 움직임을 지배하는 모든 미분방정식을 풀고, 동시에 그 해법에 근거해 몸의 위치를 재조정하는 것이다. 안타깝게도 당신의 뇌에는 미분방정식을 푸는 장치가 없으므로, 대신 더 간단한 문제를 푼다. 바로 공과 몸 사이에 글러브를 가장 효과적으로 놓는 방법이다. 소뇌는 당신의 손과 공이 매번 잡을 때마다 비슷한 상대적 위치에 나타나야 한다고 가정한다. 그래서 공이 너무 빨리 떨어지고 손이 너무 느리게 움직이는 것처럼 보이면, 소뇌는 익숙한 상대적 위치에 맞추도록 손을 더 빨리 움직이게 한다. 감각 입력을 근육 움직임에 대응시키는 소뇌의 이 단순한 작용은 우리가 어떤 미분방정식도 풀지 않고 공을 잡을 수 있게 해 준다. 우리는 또한 소뇌를 사용하여, 실제로는 어떤 행동을 취하지 않더라도 그 행동이 어떠할지를 예상할 수 있다. 당신의 소뇌는 당신이 공을 잡을 수는 있지만 다른 선수와 부딪힐 가능성이 높으니 아마 이 행동을 취하지 않는 편이 낫다고 말해 줄 수도 있다.</div>
+ </div>
+
+ <div class="tab-panel" id="p9-t5">
+  <div class="sec-h">주제 · 요지 · 구조</div>
+  <div class="topic-card"><div class="lab">주제 (Topic)</div><div class="body">소뇌는 미분방정식 대신 단순화 전략으로 공 잡기와 행동 예측을 가능하게 한다</div></div>
+  <div class="topic-card"><div class="lab">요지 (Main Idea)</div><div class="body">공을 잡으려면 복잡한 미분방정식을 풀어야 할 것 같지만, 뇌에는 그런 장치가 없다. 대신 소뇌는 손과 공의 익숙한 상대적 위치를 유지하도록 감각 입력을 근육 운동에 대응시키는 단순한 방식으로 공을 잡게 하고, 나아가 행동의 결과까지 예측하게 한다.</div></div>
+  <div class="flow">
+   <div class="step"><div class="s">가정</div><div class="t">공 잡기 = 공·몸의 미분방정식을 풀고 위치 재조정.</div></div>
+   <div class="step"><div class="s">현실</div><div class="t">뇌엔 방정식 장치 없음 → 더 단순한 문제(글러브 위치)로 전환.</div></div>
+   <div class="step"><div class="s">원리·작동</div><div class="t">소뇌: 손·공의 익숙한 상대적 위치 유지, 감각→근육 대응.</div></div>
+   <div class="step"><div class="s">확장</div><div class="t">실제 취하지 않은 행동의 결과까지 예측 가능.</div></div>
+  </div>
+ </div>
+
+ <div class="tab-panel" id="p9-t6">
+  <div class="sec-h">변형문제</div>
+  <div class="mcq" id="p9q1" data-done="0">
+   <div class="q"><span class="qt">유형 1 · 주제 추론</span>이 글의 주제로 가장 적절한 것은?</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p9q1',0)">① 야구에서 공을 잡는 올바른 자세</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p9q1',0)">② 미분방정식의 다양한 실생활 응용</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p9q1',1)">③ 소뇌가 미분방정식 대신 단순화 전략으로 공 잡기와 행동 예측을 가능하게 한다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p9q1',0)">④ 운동 능력을 향상시키는 효과적인 훈련 방법</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p9q1',0)">⑤ 인간의 뇌와 컴퓨터의 연산 속도 비교</button>
+   <div class="exp" id="p9q1-e"><b>정답 ③</b> — 소뇌는 복잡한 방정식 대신 익숙한 상대적 위치를 유지하는 단순한 방식으로 공을 잡게 하고 행동까지 예측하게 한다.</div>
+   <button class="reset" onclick="resetQuiz('p9q1')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p9q2" data-done="0">
+   <div class="q"><span class="qt">유형 2 · 빈칸 추론</span>These simple actions by the cerebellum to map sensory inputs onto muscle movements ______ us to catch the ball without solving any differential equations.</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p9q2',0)">① prevent</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p9q2',1)">② enable</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p9q2',0)">③ force</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p9q2',0)">④ remind</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p9q2',0)">⑤ warn</button>
+   <div class="exp" id="p9q2-e"><b>정답 ②</b> — 방정식 없이도 공을 잡을 수 있게 '해 준다'는 의미이므로 enable A to V가 적절하다.</div>
+   <button class="reset" onclick="resetQuiz('p9q2')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p9q3" data-done="0">
+   <div class="q"><span class="qt">유형 3 · 어법</span>밑줄 친 부분 중 어법상 틀린 것은?<br>If the ball ①is dropping too fast and your hand ②appears to be going too slowly, it will ③direct your hand ④move more quickly ⑤to match the familiar position.</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p9q3',0)">① is dropping</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p9q3',0)">② appears</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p9q3',0)">③ direct</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p9q3',1)">④ move</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p9q3',0)">⑤ to match</button>
+   <div class="exp" id="p9q3-e"><b>정답 ④</b> — direct는 「direct + 목적어 + to부정사」를 취하므로 move가 아니라 to move가 되어야 한다.</div>
+   <button class="reset" onclick="resetQuiz('p9q3')">↺ 다시풀기</button>
+  </div>
+  <div class="mcq" id="p9q4" data-done="0">
+   <div class="q"><span class="qt">유형 4 · 내용 불일치</span>이 글의 내용과 일치하지 <b>않는</b> 것은?</div>
+   <button class="opt" data-c="0" onclick="pick(this,'p9q4',0)">① 이론상 공을 잡으려면 공과 몸의 미분방정식을 풀어야 한다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p9q4',0)">② 인간의 뇌에는 미분방정식을 푸는 장치가 없다</button>
+   <button class="opt" data-c="1" onclick="pick(this,'p9q4',1)">③ 소뇌는 손과 공이 매번 서로 다른 상대적 위치에 나타나게 만든다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p9q4',0)">④ 소뇌는 감각 입력을 근육 움직임에 대응시킨다</button>
+   <button class="opt" data-c="0" onclick="pick(this,'p9q4',0)">⑤ 소뇌로 실제 취하지 않은 행동의 결과도 예측할 수 있다</button>
+   <div class="exp" id="p9q4-e"><b>정답 ③</b> — 소뇌는 손과 공이 매번 '비슷한(익숙한)' 상대적 위치에 나타나도록 가정하고 조정한다.</div>
+   <button class="reset" onclick="resetQuiz('p9q4')">↺ 다시풀기</button>
+  </div>
+  <div class="essay">
+   <div class="q">[서술형 1] 빈칸 요약</div>
+   <div class="cond">조건: 본문에서 한 단어씩 찾아 빈칸을 완성하시오.<br>Instead of solving differential equations, the (1)__________ keeps the hand and ball in familiar relative positions by mapping sensory inputs onto muscle (2)__________.</div>
+   <textarea placeholder="(1) ___________  (2) ___________"></textarea>
+   <button class="toggle" onclick="toggleAns('p9e1')">모범답안 보기</button>
+   <div class="model" id="p9e1"><span class="ml">모범답안:</span> (1) cerebellum &nbsp; (2) movements</div>
+  </div>
+  <div class="essay">
+   <div class="q">[서술형 2] 영작 서술</div>
+   <div class="cond">조건: 소뇌의 단순한 작용이 우리가 무엇을 할 수 있게 하는지(미분방정식 없이) 본문 근거로 완전한 영어 문장으로 쓰시오.</div>
+   <textarea placeholder="Write your answer in English."></textarea>
+   <button class="toggle" onclick="toggleAns('p9e2')">모범답안 보기</button>
+   <div class="model" id="p9e2"><span class="ml">모범답안:</span> These simple actions by the cerebellum to map sensory inputs onto muscle movements enable us to catch the ball without solving any differential equations.</div>
+  </div>
+ </div>
+</div>
+
+</div><!-- /main -->
+</div><!-- /layout -->
+<script>
+function showPassage(n){
+  var ps=document.getElementsByClassName('passage');
+  for(var i=0;i<ps.length;i++){ps[i].classList.remove('show');}
+  var p=document.getElementById('passage-'+n); if(p){p.classList.add('show');}
+  var navs=document.getElementsByClassName('nav-btn');
+  for(var j=0;j<navs.length;j++){navs[j].classList.remove('active');}
+  var nv=document.getElementById('nav-'+n); if(nv){nv.classList.add('active');}
+  if(n>0){showTab(n,1);}
+  window.scrollTo(0,0);
+}
+function showTab(p,t){
+  for(var i=1;i<=6;i++){
+    var pn=document.getElementById('p'+p+'-t'+i);
+    if(pn){pn.classList.remove('show');}
+  }
+  var cur=document.getElementById('p'+p+'-t'+t);
+  if(cur){cur.classList.add('show');}
+  var btns=document.querySelectorAll('#passage-'+p+' .tab-btn');
+  for(var k=0;k<btns.length;k++){
+    if(k===(t-1)){btns[k].classList.add('active');}else{btns[k].classList.remove('active');}
+  }
+}
+function pick(btn,qid,c){
+  var q=document.getElementById(qid);
+  if(q.getAttribute('data-done')==='1'){return;}
+  q.setAttribute('data-done','1');
+  var opts=q.getElementsByClassName('opt');
+  for(var i=0;i<opts.length;i++){opts[i].classList.add('locked');}
+  if(c===1){btn.classList.add('correct');}
+  else{
+    btn.classList.add('wrong');
+    for(var j=0;j<opts.length;j++){
+      if(opts[j].getAttribute('data-c')==='1'){opts[j].classList.add('correct');}
+    }
+  }
+  var e=document.getElementById(qid+'-e'); if(e){e.style.display='block';}
+}
+function resetQuiz(qid){
+  var q=document.getElementById(qid);
+  q.setAttribute('data-done','0');
+  var opts=q.getElementsByClassName('opt');
+  for(var i=0;i<opts.length;i++){opts[i].classList.remove('correct','wrong','locked');}
+  var e=document.getElementById(qid+'-e'); if(e){e.style.display='none';}
+}
+function toggleAns(id){
+  var el=document.getElementById(id);
+  if(!el){return;}
+  el.style.display=(el.style.display==='block')?'none':'block';
+}
+</script>
+</body>
+</html>
